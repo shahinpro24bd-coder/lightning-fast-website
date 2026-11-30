@@ -11,7 +11,7 @@ function files(dir: string, ext: RegExp): string[] {
     .map((f) => resolve(dir, f));
 }
 
-describe("site belongs to Dr. Lama Gassan", () => {
+describe("site belongs to Dr. Lama Ghassan", () => {
   it("contains no text, contact or media from the previous doctor", () => {
     const sources = [
       ...files("src/site", /\.html$/),

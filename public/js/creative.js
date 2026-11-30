@@ -4,7 +4,7 @@
   function mk(tag, cls, html) { var e = document.createElement(tag); e.className = cls; e.setAttribute("aria-hidden", "true"); if (html) e.innerHTML = html; return e; }
   var CARDS = ".x-wc,.x-mile,.x-cred,.x-hcard,.x-spot,.x-rev__slide,.x-ab__services > *,.a-tcard,.a-cert,.a-step,.p-feat,.p-benefit,.x-train__fact";
   var PHOTOS = ".x-ab__frame,.x-why__visual > *,.x-train__photo,.x-ba__frame";
-  var SEAL = '<svg viewBox="0 0 100 100"><defs><path id="cxc" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#cxc">' + (window.__SITE_LANG__ === "ar" ? "\u062f. \u0644\u0645\u0649 \u063a\u0633\u0627\u0646 \u2022 \u0645\u0633\u0642\u0637 \u2022 \u062a\u0635\u0645\u064a\u0645 \u0627\u0644\u0627\u0628\u062a\u0633\u0627\u0645\u0629 \u2022" : "Dr. Lama Gassan \u2022 Muscat \u2022 Smile Design \u2022") + '</textPath></text></svg><span>L</span>';
+  var SEAL = '<svg viewBox="0 0 100 100"><defs><path id="cxc" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#cxc">' + (window.__SITE_LANG__ === "ar" ? "\u062f. \u0644\u0645\u0649 \u063a\u0633\u0627\u0646 \u2022 \u0645\u0633\u0642\u0637 \u2022 \u062a\u0635\u0645\u064a\u0645 \u0627\u0644\u0627\u0628\u062a\u0633\u0627\u0645\u0629 \u2022" : "Dr. Lama Ghassan \u2022 Muscat \u2022 Smile Design \u2022") + '</textPath></text></svg><span>L</span>';
   function run() {
     var secs = document.querySelectorAll("section.x-sec, section.x-cta, main section.section, body > section.section, .section");
     var n = 0;
