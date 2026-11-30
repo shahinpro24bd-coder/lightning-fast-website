@@ -11,3 +11,16 @@ html.js .x-stage__stats[data-reveal] > div > *, html.js .x-stage__stats[data-rev
 html.js [data-reveal], html.js [data-reveal] *, .au-js [data-au], .au-js [data-au] * {
   transition-duration: .35s !important; transition-delay: 0s !important; }
 .s-grid--home .s-card.is-pop { animation-duration: .3s !important; animation-delay: 0s !important; }
+
+/* Section photo entrances (curtains, wipes, zooms) finish fast and start at once. */
+html.js .x-anim.is-in, html.js .x-anim.is-in [class*="__icon"],
+html.js .x-why__visual[data-reveal].is-in .x-why__frame, html.js .x-why__visual[data-reveal].is-in .x-why__frame img,
+html.js .x-why__visual[data-reveal].is-in .x-why__checks,
+html.js .x-ba__media[data-reveal].is-in .before-after-slider,
+html.js .x-train__photo[data-reveal].is-in .x-train__img, html.js .x-train__photo[data-reveal].is-in .x-train__img img,
+html.js .x-rev__visual[data-reveal].is-in .x-rev__stage, html.js .x-score.is-in .x-score__stars i,
+html.js .x-visit__media[data-reveal].is-in .x-visit__map {
+  animation-duration: .4s !important; animation-delay: 0s !important; }
+html.js .x-why__visual[data-reveal].is-in .x-why__inset,
+html.js .x-why__visual[data-reveal].is-in .x-why__call {
+  animation-duration: .4s, 6s !important; animation-delay: 0s, .4s !important; }
