@@ -96,9 +96,8 @@ export async function renderSitePage(request: Request, slug: string): Promise<Re
     return `<link rel="alternate" hreflang="${code}" href="${href}" />`;
   }));
   links.push(`<link rel="alternate" hreflang="x-default" href="${url.origin}${url.pathname}" />`);
-  // Card photos set as CSS backgrounds would all download up front; hand them
-  // to js/lib/perf.js, which loads each one just before it scrolls into view.
-  if (!editMode) html = html.replace(LAZY_BG_RE, 'data-lazy-bg="$1"');
+  // Card photos stay as real CSS backgrounds so they download with the page
+  // (they are small, ~20 KB each); lazy loading made them appear late.
   // Instant page switching must start before page scripts run.
   if (!editMode) html = html.replace(/<head([^>]*)>/i, '<head$1><script src="/js/speed.js"></script>');
   const headIndex = html.lastIndexOf("</head>");
@@ -112,7 +111,6 @@ export async function renderSitePage(request: Request, slug: string): Promise<Re
   return htmlResponse(html, snapshot.version, editMode, !isSiteLang(langParam));
 }
 
-const LAZY_BG_RE = /style="background-image: url\('([^']+)'\);"/g;
 
 const GOOGLE_FONTS_URL =
   "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Raleway:wght@300;400;500&family=Sora:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Readex+Pro:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Teko:wght@500;600&display=swap";

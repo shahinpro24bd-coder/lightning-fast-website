@@ -114,6 +114,12 @@
         img.decoding = "async";
         img.src = new URL(imgs[i].getAttribute("src"), k).href;
       }
+      var bgs = html.match(/background-image: url\('([^']+)'\)/g) || [];
+      for (var j = 0; j < bgs.length && j < 16; j++) {
+        var bg = new Image();
+        bg.decoding = "async";
+        bg.src = new URL(bgs[j].replace(/^.*url\('|'\)$/g, ""), k).href;
+      }
     }).catch(function () {});
   }
 

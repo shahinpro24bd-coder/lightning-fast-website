@@ -35,3 +35,5 @@ use the editor.
 - Keep public/img photos compressed (webp ~q74, service/reel cards ≤1200px wide, portraits ≤1100px) and keep the same file paths so markup and content keys stay valid; why: large originals made sections load late.
 - speed.js prefetches nav pages (and their first images) on every page, home included; why: page switches must feel instant.
 - public/hero-fast.css loads last on every page and removes slow hero reveals; why: the first screen must appear at once.
+- Treatment card photos (public/img/service-*.webp, 800x600) render as real CSS backgrounds, never data-lazy-bg; why: lazy loading made the treatment section appear late.
+- public/hero-fast.css caps every [data-reveal]/[data-au] transition at .35s with no delay; why: sections must not wait on slow fades.

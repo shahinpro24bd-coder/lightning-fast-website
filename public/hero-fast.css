@@ -5,3 +5,9 @@ html.js .x-stage__stats[data-reveal] > div > *, html.js .x-stage__stats[data-rev
   transition-duration: .45s !important; transition-delay: 0s !important; }
 .pg-hero__bg { animation-duration: .45s !important; animation-delay: 0s !important; }
 .pg-hero__inner > * { animation-duration: .45s !important; animation-delay: 0s !important; }
+
+/* Every section below the hero: content and photos appear quickly instead of
+   waiting for long fades, curtains and staggered delays. */
+html.js [data-reveal], html.js [data-reveal] *, .au-js [data-au], .au-js [data-au] * {
+  transition-duration: .35s !important; transition-delay: 0s !important; }
+.s-grid--home .s-card.is-pop { animation-duration: .3s !important; animation-delay: 0s !important; }
