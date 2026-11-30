@@ -11,7 +11,7 @@ function files(dir: string, ext: RegExp): string[] {
     .map((f) => resolve(dir, f));
 }
 
-describe("site belongs to Dr. Lama Ghassan", () => {
+describe("site belongs to Dr. Lama Gassan", () => {
   it("contains no text, contact or media from the previous doctor", () => {
     const sources = [
       ...files("src/site", /\.html$/),
@@ -26,7 +26,7 @@ describe("site belongs to Dr. Lama Ghassan", () => {
 
   it("books through Dr. Lama's WhatsApp and the NHC clinic phone", () => {
     const home = readFileSync(resolve("src/site/index.html"), "utf8");
-    expect(home).toContain("https://wa.me/96897745838");
+    expect(home).toContain("https://wa.me/96897745835");
     expect(home).toContain("tel:+96879922259");
     expect(home).toContain("https://www.instagram.com/dr.lama_gassan/");
   });

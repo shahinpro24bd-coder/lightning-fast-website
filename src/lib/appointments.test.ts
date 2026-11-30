@@ -7,7 +7,7 @@ describe("appointment bookings are taken on the website", () => {
   it("accepts a normal booking and keeps the digits of the phone number", () => {
     const result = validateAppointment({
       name: "  Ayaan H. ",
-      phone: "+968 9774 5838",
+      phone: "+968 9774 5835",
       date: "2026-12-05",
       message: "Veneers question",
       page: "/appoinment.html",
@@ -16,14 +16,14 @@ describe("appointment bookings are taken on the website", () => {
     expect(result.ok).toBe(true);
     if (result.ok) {
       expect(result.value.name).toBe("Ayaan H.");
-      expect(result.value.phone).toBe("96897745838");
+      expect(result.value.phone).toBe("96897745835");
       expect(result.value.preferredDate).toBe("2026-12-05");
       expect(result.value.message).toBe("Veneers question");
     }
   });
 
   it("asks for the name when it is missing or blank", () => {
-    expect(validateAppointment({ name: "   ", phone: "97745838" })).toEqual({
+    expect(validateAppointment({ name: "   ", phone: "97745835" })).toEqual({
       ok: false,
       error: "Please enter your full name.",
     });
@@ -50,13 +50,13 @@ describe("appointment bookings are taken on the website", () => {
   });
 
   it("refuses a date that is not written as YYYY-MM-DD", () => {
-    const result = validateAppointment({ name: "Aya", phone: "97745838", date: "05/12/2026" });
+    const result = validateAppointment({ name: "Aya", phone: "97745835", date: "05/12/2026" });
     expect(result).toEqual({ ok: false, error: "Preferred date must be written as YYYY-MM-DD." });
   });
 
   it("refuses a message over 2000 characters and a body that is not an object", () => {
     expect(
-      validateAppointment({ name: "Aya", phone: "97745838", message: "x".repeat(2001) }),
+      validateAppointment({ name: "Aya", phone: "97745835", message: "x".repeat(2001) }),
     ).toEqual({ ok: false, error: "Message is too long (maximum 2000 characters)." });
     expect(validateAppointment("not json")).toEqual({
       ok: false,

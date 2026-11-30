@@ -33,10 +33,10 @@ export const KEYS = {
 } as const;
 
 export const DEFAULT_CONTACT: ContactInfo = {
-  doctor: "Dr. Lama Ghassan",
+  doctor: "Dr. Lama Gassan",
   title: "Cosmetic Dentist",
   phone: "+968 7992 2259",
-  whatsapp: "+968 9774 5838",
+  whatsapp: "+968 9774 5835",
   email: "info@naelalhazeem.com",
   address: "NHC — Dr. Nael Al Hazeem Medical Center, 113 Sultan Qaboos St, Al Ghubra North, Muscat, Oman",
   hours: "Saturday – Thursday, 9:00 AM – 9:00 PM · Friday closed",
@@ -65,8 +65,8 @@ export const DEFAULT_SERVICES: Service[] = SERVICE_NAMES.map((name, i) => ({
 export const DEFAULT_FAQS: Faq[] = [
   {
     id: "f1",
-    question: "How do I book a consultation with Dr. Lama Ghassan?",
-    answer: "Send a WhatsApp message to +968 9774 5838 or call NHC Medical Center on +968 7992 2259 and we will confirm a time.",
+    question: "How do I book a consultation with Dr. Lama Gassan?",
+    answer: "Send a WhatsApp message to +968 9774 5835 or call NHC Medical Center on +968 7992 2259 and we will confirm a time.",
   },
   {
     id: "f2",
