@@ -1,0 +1,7 @@
+/* Hero must appear at once: no slow curtain/clip reveal on the first screen. */
+.page-index .x-hero__doctor, .x-hero__doctor { animation: none !important; clip-path: none !important; opacity: 1 !important; }
+html.js .x-hero [data-reveal], html.js .x-hero .x-split .x-line > *, html.js .x-hero .x-line > [data-reveal],
+html.js .x-stage__stats[data-reveal] > div > *, html.js .x-stage__stats[data-reveal] > div::before {
+  transition-duration: .45s !important; transition-delay: 0s !important; }
+.pg-hero__bg { animation-duration: .45s !important; animation-delay: 0s !important; }
+.pg-hero__inner > * { animation-duration: .45s !important; animation-delay: 0s !important; }

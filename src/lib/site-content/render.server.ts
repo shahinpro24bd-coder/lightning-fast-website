@@ -53,6 +53,8 @@ export async function renderSitePage(request: Request, slug: string): Promise<Re
   });
 
   const links: string[] = [
+    // The hero doctor photo is the first thing seen on every page: fetch it first.
+    '<link rel="preload" as="image" href="/img/hero-dr-lama-cutout.webp" fetchpriority="high" />',
     // One font stylesheet for every page and language (same URL, so in-place
     // page swaps reuse it). It loads without blocking the first paint; font
     // files themselves only download for glyphs a page actually shows.
@@ -84,6 +86,8 @@ export async function renderSitePage(request: Request, slug: string): Promise<Re
     '<link rel="stylesheet" href="/page-hero.css" />',
     // About's complete editorial composition wins over the shared layers.
     ...(slug === "about" ? ['<link rel="stylesheet" href="/about-page.css" />'] : []),
+    // Last: makes every hero appear at once instead of a slow reveal.
+    '<link rel="stylesheet" href="/hero-fast.css" />',
   ];
   // SEO: self-referential hreflang alternates for every published language.
   links.push(...SITE_LANGS.map((code) => {

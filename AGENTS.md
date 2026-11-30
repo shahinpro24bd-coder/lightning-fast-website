@@ -34,3 +34,4 @@ use the editor.
 - Appointment bookings are taken on the website itself: the forms in `src/site` post to `/api/public/appointments` and the patient reads the confirmation on the same page, and the admin inbox reads them through `/api/public/admin/*` behind a server-checked session — a booking never opens WhatsApp or another app.
 - Keep public/img photos compressed (webp ~q74, service/reel cards ≤1200px wide, portraits ≤1100px) and keep the same file paths so markup and content keys stay valid; why: large originals made sections load late.
 - speed.js prefetches nav pages (and their first images) on every page, home included; why: page switches must feel instant.
+- public/hero-fast.css loads last on every page and removes slow hero reveals; why: the first screen must appear at once.
