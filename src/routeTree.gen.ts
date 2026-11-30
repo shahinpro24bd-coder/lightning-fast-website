@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PageRouteImport } from './routes/$page'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as SitePageRouteImport } from './routes/site.$page'
+import { Route as ApiPublicAppointmentsRouteImport } from './routes/api/public/appointments'
+import { Route as ApiPublicAdminAccountRouteImport } from './routes/api/public/admin/account'
+import { Route as ApiPublicAdminRequestsRouteImport } from './routes/api/public/admin/requests'
+import { Route as ApiPublicAdminSessionRouteImport } from './routes/api/public/admin/session'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PageRoute = PageRouteImport.update({
+  id: '/$page',
+  path: '/$page',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitePageRoute = SitePageRouteImport.update({
+  id: '/site/$page',
+  path: '/site/$page',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAppointmentsRoute = ApiPublicAppointmentsRouteImport.update({
+  id: '/api/public/appointments',
+  path: '/api/public/appointments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAdminAccountRoute = ApiPublicAdminAccountRouteImport.update({
+  id: '/api/public/admin/account',
+  path: '/api/public/admin/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAdminRequestsRoute = ApiPublicAdminRequestsRouteImport.update({
+  id: '/api/public/admin/requests',
+  path: '/api/public/admin/requests',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAdminSessionRoute = ApiPublicAdminSessionRouteImport.update({
+  id: '/api/public/admin/session',
+  path: '/api/public/admin/session',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$page': typeof PageRoute
+  '/admin': typeof AdminRoute
+  '/site/$page': typeof SitePageRoute
+  '/api/public/appointments': typeof ApiPublicAppointmentsRoute
+  '/api/public/admin/account': typeof ApiPublicAdminAccountRoute
+  '/api/public/admin/requests': typeof ApiPublicAdminRequestsRoute
+  '/api/public/admin/session': typeof ApiPublicAdminSessionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$page': typeof PageRoute
+  '/admin': typeof AdminRoute
+  '/site/$page': typeof SitePageRoute
+  '/api/public/appointments': typeof ApiPublicAppointmentsRoute
+  '/api/public/admin/account': typeof ApiPublicAdminAccountRoute
+  '/api/public/admin/requests': typeof ApiPublicAdminRequestsRoute
+  '/api/public/admin/session': typeof ApiPublicAdminSessionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$page': typeof PageRoute
+  '/admin': typeof AdminRoute
+  '/site/$page': typeof SitePageRoute
+  '/api/public/appointments': typeof ApiPublicAppointmentsRoute
+  '/api/public/admin/account': typeof ApiPublicAdminAccountRoute
+  '/api/public/admin/requests': typeof ApiPublicAdminRequestsRoute
+  '/api/public/admin/session': typeof ApiPublicAdminSessionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/$page'
+    | '/admin'
+    | '/site/$page'
+    | '/api/public/appointments'
+    | '/api/public/admin/account'
+    | '/api/public/admin/requests'
+    | '/api/public/admin/session'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/$page'
+    | '/admin'
+    | '/site/$page'
+    | '/api/public/appointments'
+    | '/api/public/admin/account'
+    | '/api/public/admin/requests'
+    | '/api/public/admin/session'
+  id:
+    | '__root__'
+    | '/'
+    | '/$page'
+    | '/admin'
+    | '/site/$page'
+    | '/api/public/appointments'
+    | '/api/public/admin/account'
+    | '/api/public/admin/requests'
+    | '/api/public/admin/session'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PageRoute: typeof PageRoute
+  AdminRoute: typeof AdminRoute
+  SitePageRoute: typeof SitePageRoute
+  ApiPublicAppointmentsRoute: typeof ApiPublicAppointmentsRoute
+  ApiPublicAdminAccountRoute: typeof ApiPublicAdminAccountRoute
+  ApiPublicAdminRequestsRoute: typeof ApiPublicAdminRequestsRoute
+  ApiPublicAdminSessionRoute: typeof ApiPublicAdminSessionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$page': {
+      id: '/$page'
+      path: '/$page'
+      fullPath: '/$page'
+      preLoaderRoute: typeof PageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/site/$page': {
+      id: '/site/$page'
+      path: '/site/$page'
+      fullPath: '/site/$page'
+      preLoaderRoute: typeof SitePageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/appointments': {
+      id: '/api/public/appointments'
+      path: '/api/public/appointments'
+      fullPath: '/api/public/appointments'
+      preLoaderRoute: typeof ApiPublicAppointmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/admin/account': {
+      id: '/api/public/admin/account'
+      path: '/api/public/admin/account'
+      fullPath: '/api/public/admin/account'
+      preLoaderRoute: typeof ApiPublicAdminAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/admin/requests': {
+      id: '/api/public/admin/requests'
+      path: '/api/public/admin/requests'
+      fullPath: '/api/public/admin/requests'
+      preLoaderRoute: typeof ApiPublicAdminRequestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/admin/session': {
+      id: '/api/public/admin/session'
+      path: '/api/public/admin/session'
+      fullPath: '/api/public/admin/session'
+      preLoaderRoute: typeof ApiPublicAdminSessionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PageRoute: PageRoute,
+  AdminRoute: AdminRoute,
+  SitePageRoute: SitePageRoute,
+  ApiPublicAppointmentsRoute: ApiPublicAppointmentsRoute,
+  ApiPublicAdminAccountRoute: ApiPublicAdminAccountRoute,
+  ApiPublicAdminRequestsRoute: ApiPublicAdminRequestsRoute,
+  ApiPublicAdminSessionRoute: ApiPublicAdminSessionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

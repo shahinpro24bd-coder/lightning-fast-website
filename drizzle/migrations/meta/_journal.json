@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795969002714,
+      "tag": "0000_create_appointment_requests_and_admin_auth",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795969048472,
+      "tag": "0001_add_admin_set_password",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796054422363,
+      "tag": "0002_create_appointments_and_admin",
+      "breakpoints": true
+    }
+  ]
+}

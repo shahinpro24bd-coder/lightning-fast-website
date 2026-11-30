@@ -1,0 +1,240 @@
+/* =====================================================================
+   WHY CHOOSE US — luxe upgrade. Same layout, same black/sand/gold palette,
+   far more depth: gold hairlines, glow, sheen sweeps, floating collage.
+   Loaded last (render.server.ts) so it wins over flagship/creative.
+   ===================================================================== */
+.page-index .x-why { isolation: isolate; }
+.page-index .x-why::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60% 55% at 78% 45%, rgba(184,149,94,0.28), transparent 70%),
+    radial-gradient(40% 40% at 8% 10%, rgba(255,248,236,0.45), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(23,20,15,0.035) 0 1px, transparent 1px 120px);
+}
+.page-index .x-why::after {
+  content: "WHY"; position: absolute; z-index: -1; pointer-events: none;
+  inset-inline-start: -1vw; bottom: -4vw; font-family: var(--fs-serif); font-style: italic;
+  font-size: clamp(9rem, 22vw, 20rem); line-height: 1; letter-spacing: -0.04em;
+  color: transparent; -webkit-text-stroke: 1px rgba(126,96,52,0.22);
+}
+[dir="rtl"] .page-index .x-why::after { display: none; }
+
+/* --- pill --- */
+.page-index .x-why .x-why__pill {
+  position: relative; overflow: hidden;
+  background: linear-gradient(90deg, rgba(23,20,15,0.92), rgba(23,20,15,0.8)) !important;
+  color: var(--fs-gold) !important; border: 1px solid rgba(184,149,94,0.6) !important;
+  box-shadow: 0 10px 24px -14px rgba(23,20,15,0.7);
+}
+.page-index .x-why .x-why__pill i { background: var(--fs-gold) !important; box-shadow: 0 0 0 3px rgba(184,149,94,0.25), 0 0 12px var(--fs-gold) !important; animation: wl-pulse 2.4s ease-in-out infinite; }
+.page-index .x-why .x-why__pill::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,240,210,0.35) 50%, transparent 70%); transform: translateX(-120%); animation: wl-sweep 4.5s ease-in-out infinite; }
+
+/* --- title & lead --- */
+.page-index .x-why .x-why__title {
+  position: relative; padding-bottom: 18px;
+  background: linear-gradient(100deg, #17140f 0%, #3a2c18 45%, var(--fs-gold-deep) 75%, #17140f 100%);
+  background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent !important;
+  animation: wl-shine 9s ease-in-out infinite;
+}
+.page-index .x-why .x-why__title::after {
+  content: ""; position: absolute; inset-inline-start: 0; bottom: 0; width: 120px; height: 2px;
+  background: linear-gradient(90deg, var(--fs-gold), rgba(184,149,94,0)); 
+}
+.page-index .x-why .x-why__title::before {
+  content: ""; position: absolute; inset-inline-start: 122px; bottom: -3px; width: 8px; height: 8px;
+  transform: rotate(45deg); background: var(--fs-gold); box-shadow: 0 0 10px var(--fs-gold);
+}
+
+/* --- cards --- */
+.page-index .x-why .x-why__cards { gap: 18px; }
+.page-index .x-why .x-wc {
+  border-radius: 4px !important;
+  background: linear-gradient(160deg, rgba(255,250,240,0.55), rgba(211,197,177,0.35)) !important;
+  border: 1px solid rgba(126,96,52,0.28) !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 22px 40px -28px rgba(23,20,15,0.55) !important;
+  transition: transform .55s cubic-bezier(.2,.8,.2,1), box-shadow .55s, background .55s, border-color .55s !important;
+}
+.page-index .x-why .x-wc::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255,236,200,0.45) 50%, transparent 65%);
+  transform: translateX(-130%); transition: transform 1s ease;
+}
+.page-index .x-why .x-wc > * { position: relative; z-index: 1; }
+.page-index .x-why .x-wc:hover { transform: translateY(-8px) !important; border-color: rgba(184,149,94,0.8) !important; box-shadow: 0 30px 50px -26px rgba(23,20,15,0.65), 0 0 0 1px rgba(184,149,94,0.35) !important; }
+.page-index .x-why .x-wc:hover::before { transform: translateX(130%); }
+.page-index .x-why .x-wc::after {
+  display: block !important; content: ""; position: absolute; inset-inline-start: 0; bottom: 0; height: 2px; width: 0;
+  background: linear-gradient(90deg, var(--fs-gold), #f1d9a6, var(--fs-gold)); transition: width .7s cubic-bezier(.2,.8,.2,1); z-index: 2;
+}
+.page-index .x-why .x-wc:hover::after { width: 100%; }
+
+.page-index .x-why .x-wc__icon {
+  border-radius: 2px !important; width: 50px; height: 50px;
+  background: linear-gradient(145deg, #2a241c, #0b0b0a) !important; color: var(--fs-gold) !important;
+  border: 1px solid rgba(184,149,94,0.55) !important; box-shadow: 0 10px 20px -10px rgba(23,20,15,0.8);
+}
+.page-index .x-why .x-wc__num {
+  font-family: var(--fs-serif) !important; font-style: italic; font-size: 1.9rem !important; line-height: 1;
+  color: transparent !important; -webkit-text-stroke: 1px rgba(126,96,52,0.55);
+}
+.page-index .x-why .x-wc__title { font-size: 1.25rem !important; font-weight: 600 !important; }
+
+.page-index .x-why .x-wc.is-active {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(184,149,94,0.32), transparent 55%),
+    linear-gradient(160deg, #1f1b15 0%, #0b0b0a 70%) !important;
+  border-color: rgba(184,149,94,0.75) !important;
+  box-shadow: 0 0 0 1px rgba(184,149,94,0.3), 0 34px 60px -28px rgba(11,11,10,0.9), 0 0 50px -18px rgba(184,149,94,0.6) !important;
+  transform: translateY(-4px);
+}
+.page-index .x-why .x-wc.is-active::after { width: 100%; }
+.page-index .x-why .x-wc.is-active .x-wc__icon {
+  background: linear-gradient(145deg, #e6c88f, var(--fs-gold) 50%, var(--fs-gold-deep)) !important;
+  color: var(--fs-black) !important; outline: 1px dashed rgba(184,149,94,0.6) !important; outline-offset: 6px;
+  box-shadow: 0 0 24px -4px rgba(184,149,94,0.8) !important;
+}
+.page-index .x-why .x-wc.is-active .x-wc__num { -webkit-text-stroke: 0; color: var(--fs-gold) !important; text-shadow: 0 0 18px rgba(184,149,94,0.6); }
+
+/* --- dots --- */
+.page-index .x-why .x-why__dots button { border-radius: 0 !important; background: rgba(126,96,52,0.3) !important; height: 4px !important; }
+.page-index .x-why .x-why__dots button.is-active { width: 40px !important; background: linear-gradient(90deg, var(--fs-gold-deep), var(--fs-gold), #f1d9a6) !important; box-shadow: 0 0 10px rgba(184,149,94,0.7); }
+
+/* --- buttons --- */
+.page-index .x-why .x-why__btn { position: relative; overflow: hidden; }
+.page-index .x-why .x-why__btn--solid {
+  background: linear-gradient(145deg, #231e17, #0b0b0a) !important; color: var(--fs-ivory) !important;
+  border: 1px solid rgba(184,149,94,0.7) !important;
+  box-shadow: 0 18px 34px -16px rgba(11,11,10,0.85), 0 0 0 4px rgba(184,149,94,0.12) !important;
+}
+.page-index .x-why .x-why__btn--solid i { color: var(--fs-gold); transition: transform .4s; }
+.page-index .x-why .x-why__btn--solid::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(241,217,166,0.35) 50%, transparent 70%); transform: translateX(-120%); animation: wl-sweep 3.8s ease-in-out infinite; }
+.page-index .x-why .x-why__btn--solid:hover { background: linear-gradient(145deg, #e6c88f, var(--fs-gold)) !important; color: var(--fs-black) !important; transform: translateY(-3px); }
+.page-index .x-why .x-why__btn--solid:hover i { color: var(--fs-black); transform: translateX(4px); }
+.page-index .x-why .x-why__btn--line { background: rgba(255,250,240,0.35) !important; border: 1px solid rgba(126,96,52,0.55) !important; color: var(--fs-ink) !important; }
+.page-index .x-why .x-why__btn--line i { color: #1f9d55; }
+.page-index .x-why .x-why__btn--line:hover { background: var(--fs-ink) !important; color: var(--fs-ivory) !important; border-color: var(--fs-ink) !important; transform: translateY(-3px); }
+
+/* --- visual collage --- */
+.page-index .x-why .x-why__dotgrid { display: block !important; background: radial-gradient(rgba(126,96,52,0.45) 1.5px, transparent 1.6px) 0 0 / 16px 16px !important; }
+
+.page-index .x-why .x-why__frame {
+  border-radius: 4px !important; padding: 10px !important;
+  background: linear-gradient(145deg, #e6c88f, var(--fs-gold-deep) 40%, #0b0b0a 70%, var(--fs-gold)) !important;
+  box-shadow: 18px 20px 0 -4px rgba(23,20,15,0.85), 0 50px 90px -40px rgba(23,20,15,0.8), 0 0 80px -30px rgba(184,149,94,0.7) !important;
+  transition: transform .8s cubic-bezier(.2,.8,.2,1);
+}
+[dir="rtl"] .page-index .x-why .x-why__frame { box-shadow: -18px 20px 0 -4px rgba(23,20,15,0.85), 0 50px 90px -40px rgba(23,20,15,0.8), 0 0 80px -30px rgba(184,149,94,0.7) !important; }
+.page-index .x-why .x-why__frame img { width: 100% !important; height: auto !important; aspect-ratio: 4 / 3; object-fit: cover; object-position: center; border-radius: 2px !important; transition: transform 1.2s cubic-bezier(.2,.8,.2,1), filter 1s; filter: saturate(0.95) contrast(1.03); }
+.page-index .x-why .x-why__frame { overflow: hidden; }
+.page-index .x-why .x-why__visual:hover .x-why__frame img { transform: scale(1.04); filter: saturate(1.05) contrast(1.06); }
+.page-index .x-why .x-why__corner { border-color: var(--fs-gold) !important; border-width: 2px !important; width: 34px; height: 34px; filter: drop-shadow(0 0 6px rgba(184,149,94,0.8)); }
+
+.page-index .x-why .x-why__inset {
+  border-radius: 2px !important; padding: 6px !important;
+  background: linear-gradient(145deg, #e6c88f, var(--fs-gold-deep)) !important;
+  box-shadow: 0 30px 50px -22px rgba(11,11,10,0.8) !important; rotate: -4deg;
+  animation: wl-float 6s ease-in-out infinite;
+}
+.page-index .x-why .x-why__inset { aspect-ratio: 4 / 3; height: auto !important; }
+.page-index .x-why .x-why__inset img { width: 100% !important; height: 100% !important; object-fit: cover; object-position: center; border-radius: 1px !important; }
+
+.page-index .x-why .x-why__call {
+  border-radius: 2px !important; background: linear-gradient(145deg, rgba(31,27,21,0.95), rgba(11,11,10,0.95)) !important;
+  border: 1px solid rgba(184,149,94,0.6) !important; color: var(--fs-ivory) !important;
+  box-shadow: 0 24px 44px -20px rgba(11,11,10,0.9), 0 0 30px -12px rgba(184,149,94,0.6) !important;
+  animation: wl-float 7s ease-in-out -2s infinite;
+}
+.page-index .x-why .x-why__call small { color: var(--fs-gold) !important; }
+.page-index .x-why .x-why__call b { color: var(--fs-ivory) !important; }
+.page-index .x-why .x-why__call-ico { position: relative; background: linear-gradient(145deg, #e6c88f, var(--fs-gold)) !important; color: var(--fs-black) !important; border: 0 !important; border-radius: 50% !important; }
+.page-index .x-why .x-why__call-ico::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--fs-gold); animation: wl-ring 2s ease-out infinite; }
+
+.page-index .x-why .x-why__checks {
+  border-radius: 2px !important;
+  background: linear-gradient(160deg, rgba(255,250,240,0.92), rgba(222,209,190,0.92)) !important;
+  border: 1px solid rgba(184,149,94,0.6) !important; border-inline-start: 3px solid var(--fs-gold) !important;
+  box-shadow: 0 30px 50px -24px rgba(11,11,10,0.7) !important;
+  animation: wl-float 8s ease-in-out -4s infinite;
+}
+.page-index .x-why .x-why__checks i { background: linear-gradient(145deg, #2a241c, #0b0b0a) !important; color: var(--fs-gold) !important; border-radius: 1px !important; }
+
+@keyframes wl-sweep { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+@keyframes wl-shine { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes wl-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes wl-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+@keyframes wl-spin { to { transform: rotate(360deg); } }
+@keyframes wl-ring { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.6); opacity: 0; } }
+
+@media (max-width: 760px) {
+  .page-index .x-why::after { font-size: 8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-index .x-why *, .page-index .x-why *::before, .page-index .x-why *::after { animation: none !important; }
+}
+
+/* =====================================================================
+   Framed box — same treatment as the "Ready for a smile" panel:
+   gold hairline frame, a light circling the border, corner brackets,
+   a slow sheen and a lift on hover. Sand palette kept inside.
+   ===================================================================== */
+@property --wb-a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.page-index section.x-why { padding-inline: clamp(16px, 4.4vw, 92px) !important; }
+.page-index section.x-why > .x-why__grid {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: clamp(28px, 4vw, 64px) !important;
+  border: 1px solid rgba(184,149,94,0.5); border-radius: 4px;
+  background:
+    radial-gradient(110% 90% at 92% 8%, rgba(184,149,94,0.2), transparent 60%),
+    radial-gradient(80% 70% at 4% 96%, rgba(255,248,236,0.7), transparent 60%),
+    linear-gradient(155deg, rgba(255,251,244,0.75), rgba(236,231,223,0.55));
+  box-shadow: 0 0 0 1px rgba(255,251,244,0.8), 0 50px 90px -50px rgba(23,20,15,0.55),
+    0 0 110px -50px rgba(184,149,94,0.7), inset 0 1px 0 rgba(255,255,255,0.7);
+  transition: transform 1s cubic-bezier(.2,.8,.2,1), box-shadow .7s ease, border-color .7s ease;
+}
+.page-index section.x-why > .x-why__grid:hover {
+  transform: translateY(-4px); border-color: rgba(184,149,94,0.8);
+  box-shadow: 0 0 0 1px rgba(255,251,244,0.8), 0 60px 100px -48px rgba(23,20,15,0.6),
+    0 0 140px -40px rgba(184,149,94,0.85), inset 0 1px 0 rgba(255,255,255,0.8);
+}
+/* light circling the border */
+.page-index section.x-why > .x-why__grid::before {
+  content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  border-radius: inherit; padding: 1.5px;
+  background: conic-gradient(from var(--wb-a), transparent 0deg, transparent 280deg,
+    rgba(184,149,94,0.5) 318deg, var(--fs-gold-deep) 344deg, var(--fs-gold-hi) 352deg, transparent 358deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+  animation: wb-orbit 9s linear infinite;
+}
+@keyframes wb-orbit { to { --wb-a: 360deg; } }
+/* corner brackets */
+.page-index section.x-why > .x-why__grid::after {
+  content: ""; position: absolute; inset: 14px; z-index: 4; pointer-events: none;
+  --c: var(--fs-gold-deep);
+  background-image: linear-gradient(var(--c),var(--c)), linear-gradient(var(--c),var(--c)), linear-gradient(var(--c),var(--c)), linear-gradient(var(--c),var(--c)),
+    linear-gradient(var(--c),var(--c)), linear-gradient(var(--c),var(--c)), linear-gradient(var(--c),var(--c)), linear-gradient(var(--c),var(--c));
+  background-size: 30px 1.5px, 1.5px 30px, 30px 1.5px, 1.5px 30px, 30px 1.5px, 1.5px 30px, 30px 1.5px, 1.5px 30px;
+  background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat; opacity: .85;
+  filter: drop-shadow(0 0 5px rgba(184,149,94,0.6));
+  animation: wb-bracket 5.5s ease-in-out infinite; transition: transform .8s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes wb-bracket { 50% { opacity: .4; } }
+.page-index section.x-why > .x-why__grid:hover::after { transform: scale(1.015); opacity: 1; }
+/* sheen crossing the box */
+.page-index section.x-why .x-why__copy { position: relative; }
+.page-index section.x-why .x-why__copy::before {
+  content: ""; position: absolute; inset: -40% -30%; z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg, transparent 35%, rgba(255,246,226,0.55) 50%, transparent 65%);
+  transform: translateX(-120%) skewX(-14deg); animation: wb-sweep 11s cubic-bezier(.7,0,.2,1) 1.2s infinite;
+}
+@keyframes wb-sweep { 0% { transform: translateX(-120%) skewX(-14deg); } 26%, 100% { transform: translateX(260%) skewX(-14deg); } }
+@media (max-width: 700px) {
+  .page-index section.x-why > .x-why__grid { padding: 22px 16px !important; }
+  .page-index section.x-why > .x-why__grid::after { inset: 8px; background-size: 18px 1.5px, 1.5px 18px, 18px 1.5px, 1.5px 18px, 18px 1.5px, 1.5px 18px, 18px 1.5px, 1.5px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-index section.x-why > .x-why__grid::before,
+  .page-index section.x-why > .x-why__grid::after,
+  .page-index section.x-why .x-why__copy::before { animation: none; }
+}

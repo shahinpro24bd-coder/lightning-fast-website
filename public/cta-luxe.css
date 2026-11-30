@@ -1,0 +1,310 @@
+/* =====================================================================
+   CTA — "Ready for a smile that feels naturally yours?" now sits inside
+   one animated gold box. Same layout, same black / sand / gold palette;
+   the ink stage becomes a framed panel: gold hairline + a light that
+   circles the border, corner brackets, a slow sheen sweep, gold dust,
+   a watermark and a curtain reveal on scroll.
+   Loaded last (render.server.ts) so it wins over flagship/creative.
+   ===================================================================== */
+
+@property --cta-a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+
+/* room so the box edges are never flush with the viewport, and never under
+   the fixed section rail on the left */
+.page-index .x-cta { padding-inline: clamp(16px, 4.4vw, 92px) !important; }
+
+/* ---------- the panel ---------- */
+.page-index .x-cta .x-cta__stage {
+  background:
+    radial-gradient(120% 90% at 88% 6%, rgba(184, 149, 94, 0.17), transparent 62%),
+    radial-gradient(90% 80% at 4% 98%, rgba(134, 196, 228, 0.07), transparent 60%),
+    linear-gradient(155deg, #17150f 0%, #0f0e0b 46%, #0b0b0a 100%) !important;
+  border: 1px solid rgba(184, 149, 94, 0.42) !important;
+  border-radius: 4px !important;
+  overflow: hidden !important;
+  box-shadow:
+    0 0 0 1px rgba(11, 11, 10, 0.9),
+    0 44px 90px -48px rgba(0, 0, 0, 0.95),
+    0 0 100px -44px rgba(184, 149, 94, 0.55),
+    inset 0 1px 0 rgba(236, 211, 160, 0.13) !important;
+  transition:
+    transform 1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.9s ease,
+    clip-path 1.15s cubic-bezier(0.7, 0, 0.2, 1),
+    box-shadow 0.7s ease,
+    border-color 0.7s ease;
+}
+.page-index .x-cta .x-cta__stage:hover {
+  transform: translateY(-4px);
+  border-color: rgba(184, 149, 94, 0.72) !important;
+  box-shadow:
+    0 0 0 1px rgba(11, 11, 10, 0.9),
+    0 56px 100px -46px rgba(0, 0, 0, 0.95),
+    0 0 130px -34px rgba(184, 149, 94, 0.72),
+    inset 0 1px 0 rgba(236, 211, 160, 0.2) !important;
+}
+
+/* ---------- a gold comet circles the border ---------- */
+.page-index .x-cta .x-cta__stage::before {
+  content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none;
+  border-radius: inherit; padding: 1px;
+  background: conic-gradient(from var(--cta-a),
+      rgba(184, 149, 94, 0) 0deg,
+      rgba(184, 149, 94, 0) 288deg,
+      rgba(184, 149, 94, 0.34) 322deg,
+      #ecd3a0 348deg,
+      rgba(255, 244, 214, 0.95) 353deg,
+      rgba(184, 149, 94, 0) 358deg,
+      rgba(184, 149, 94, 0) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask-composite: exclude;
+  animation: cta-orbit 9s linear infinite;
+}
+@keyframes cta-orbit { to { --cta-a: 360deg; } }
+
+/* ---------- watermark inside the box ---------- */
+.page-index .x-cta .x-cta__stage::after {
+  content: "SMILE"; position: absolute; z-index: 0; pointer-events: none;
+  inset-inline-start: clamp(60px, 8vw, 150px); bottom: 0.12em;
+  font-family: var(--fs-serif); font-style: italic; font-weight: 300;
+  font-size: clamp(3.2rem, 7vw, 6.4rem); line-height: 1; letter-spacing: -0.03em;
+  color: transparent; -webkit-text-stroke: 1px rgba(184, 149, 94, 0.15);
+  animation: cta-mark 15s ease-in-out infinite;
+}
+@keyframes cta-mark { 50% { transform: translateY(-10px); opacity: 0.65; } }
+[dir="rtl"] .page-index .x-cta .x-cta__stage::after { inset-inline-start: auto; inset-inline-end: clamp(60px, 8vw, 150px); }
+
+/* ---------- gold grid + glows + dust, restored inside the box ---------- */
+.page-index .x-cta :is(.x-stage__lines, .x-stage__aurora, .x-stage__sparks) { display: block !important; }
+.page-index .x-cta .x-stage__lines {
+  inset: -70px !important;
+  background-image:
+    linear-gradient(rgba(184, 149, 94, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184, 149, 94, 0.07) 1px, transparent 1px) !important;
+  background-size: 88px 88px !important;
+  -webkit-mask-image: radial-gradient(72% 82% at 50% 45%, #000, transparent 78%) !important;
+          mask-image: radial-gradient(72% 82% at 50% 45%, #000, transparent 78%) !important;
+  animation: cta-grid 38s linear infinite !important;
+}
+@keyframes cta-grid { to { transform: translate3d(88px, 88px, 0); } }
+
+.page-index .x-cta .x-stage__aurora--a { background: radial-gradient(closest-side, rgba(184, 149, 94, 0.22), rgba(184, 149, 94, 0.06) 55%, transparent) !important; animation: fx-drift-a 20s ease-in-out infinite !important; }
+.page-index .x-cta .x-stage__aurora--b { background: radial-gradient(closest-side, rgba(134, 196, 228, 0.12), rgba(134, 196, 228, 0.04) 55%, transparent) !important; animation: fx-drift-b 26s ease-in-out infinite !important; }
+.page-index .x-cta .x-stage__aurora--c { background: radial-gradient(closest-side, rgba(236, 211, 160, 0.14), rgba(236, 211, 160, 0.04) 55%, transparent) !important; animation: fx-drift-a 30s ease-in-out -9s infinite reverse !important; }
+
+.page-index .x-cta .x-stage__sparks i {
+  background: radial-gradient(closest-side, var(--fs-gold-hi), rgba(184, 149, 94, 0.45) 60%, transparent) !important;
+  animation: fx-rise var(--dur, 12s) linear var(--t) infinite !important;
+}
+
+/* ---------- sheen that crosses the box ---------- */
+.page-index .x-cta .x-cta__grid::before {
+  content: ""; position: absolute; inset: -30% -12%; z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, rgba(236, 211, 160, 0.09) 46%, rgba(236, 231, 223, 0.15) 50%, rgba(236, 211, 160, 0.09) 54%, transparent 70%);
+  transform: translate3d(-120%, 0, 0) skewX(-14deg);
+  animation: cta-sweep 11s cubic-bezier(0.7, 0, 0.2, 1) 1.2s infinite;
+}
+@keyframes cta-sweep {
+  0% { transform: translate3d(-120%, 0, 0) skewX(-14deg); }
+  26%, 100% { transform: translate3d(330%, 0, 0) skewX(-14deg); }
+}
+
+/* ---------- four gold corner brackets ---------- */
+.page-index .x-cta .x-cta__grid::after {
+  content: ""; position: absolute; inset: 14px; z-index: 3; pointer-events: none;
+  background-image:
+    linear-gradient(var(--fs-gold-hi), var(--fs-gold-hi)), linear-gradient(var(--fs-gold-hi), var(--fs-gold-hi)),
+    linear-gradient(var(--fs-gold-hi), var(--fs-gold-hi)), linear-gradient(var(--fs-gold-hi), var(--fs-gold-hi)),
+    linear-gradient(var(--fs-gold-hi), var(--fs-gold-hi)), linear-gradient(var(--fs-gold-hi), var(--fs-gold-hi)),
+    linear-gradient(var(--fs-gold-hi), var(--fs-gold-hi)), linear-gradient(var(--fs-gold-hi), var(--fs-gold-hi));
+  background-size: 30px 1px, 1px 30px, 30px 1px, 1px 30px, 30px 1px, 1px 30px, 30px 1px, 1px 30px;
+  background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  opacity: 0.8;
+  filter: drop-shadow(0 0 6px rgba(184, 149, 94, 0.55));
+  animation: cta-bracket 5.5s ease-in-out infinite;
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes cta-bracket { 50% { opacity: 0.42; } }
+.page-index .x-cta .x-cta__stage:hover .x-cta__grid::after { transform: scale(1.02); opacity: 1; }
+
+/* ---------- title: gold shimmer ---------- */
+.page-index .x-cta .x-cta__title {
+  background-image: linear-gradient(100deg, #f4efe6 0%, #f4efe6 38%, #ecd3a0 50%, #f4efe6 62%, #f4efe6 100%) !important;
+  background-size: 220% 100% !important;
+  -webkit-background-clip: text !important; background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  animation: x-shimmer 8s ease-in-out 1.6s infinite !important;
+}
+
+/* ---------- gold rule under the title, with a travelling glint ---------- */
+.page-index .x-cta .x-hero__rule::after {
+  display: block !important; content: ""; position: absolute; top: -1px; left: 0;
+  width: 110px; height: 3px;
+  background: radial-gradient(closest-side, var(--fs-gold-hi), rgba(184, 149, 94, 0.5) 55%, transparent);
+  opacity: 0; animation: fx-glint 5s ease-in-out 2.6s infinite;
+}
+[dir="rtl"] .page-index .x-cta .x-hero__rule::after { left: auto; right: 0; }
+
+/* ---------- buttons ---------- */
+.page-index .x-cta .x-btn--primary {
+  position: relative; overflow: hidden;
+  background: linear-gradient(145deg, #e6c88f, var(--fs-gold) 55%, var(--fs-gold-deep)) !important;
+  color: var(--fs-black) !important;
+  border-color: rgba(184, 149, 94, 0.9) !important;
+  box-shadow: 0 18px 34px -16px rgba(11, 11, 10, 0.9), 0 0 28px -8px rgba(184, 149, 94, 0.7) !important;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.4s ease, color 0.4s ease, box-shadow 0.5s ease !important;
+}
+.page-index .x-cta .x-btn--primary::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 246, 222, 0.55) 50%, transparent 70%);
+  transform: translateX(-120%); animation: wl-sweep 3.8s ease-in-out infinite;
+}
+.page-index .x-cta .x-btn--primary > * { position: relative; z-index: 2; }
+.page-index .x-cta .x-btn--primary:hover {
+  background: var(--fs-ivory) !important; color: var(--fs-black) !important;
+  transform: translateY(-3px);
+  box-shadow: 0 26px 44px -18px rgba(11, 11, 10, 0.95), 0 0 40px -10px rgba(236, 211, 160, 0.8) !important;
+}
+.page-index .x-cta .x-stage__wa {
+  border-color: rgba(184, 149, 94, 0.5) !important; color: var(--fs-ivory) !important;
+  transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+}
+.page-index .x-cta .x-stage__wa i { color: var(--fs-gold) !important; }
+.page-index .x-cta .x-stage__wa:hover {
+  background: rgba(184, 149, 94, 0.14) !important;
+  border-color: var(--fs-gold) !important;
+  color: var(--fs-gold-hi) !important;
+  transform: translateY(-3px);
+}
+
+/* ---------- signature + stats ---------- */
+.page-index .x-cta .x-cta__sig { filter: drop-shadow(0 0 16px rgba(184, 149, 94, 0.35)); }
+.page-index .x-cta .x-stage__stats > div { border-color: rgba(184, 149, 94, 0.34) !important; }
+.page-index .x-cta .x-stage__stats dd { color: rgba(236, 211, 160, 0.78) !important; }
+
+/* ---------- reveal: the box curtains in on scroll ---------- */
+html.js .page-index .x-cta:not(.cx-in) .x-cta__stage {
+  opacity: 0; transform: translateY(34px) scale(0.99);
+  clip-path: inset(0 0 100% 0 round 4px);
+}
+html.js .page-index .x-cta:not(.cx-in) .x-cta__grid::after { opacity: 0; }
+html.js .page-index .x-cta:not(.cx-in) .x-cta__stage::before { opacity: 0; }
+html.js .page-index .x-cta.cx-in .x-cta__stage::before { animation: cta-orbit 9s linear infinite, cta-fade-in 1.2s ease 0.5s both; }
+@keyframes cta-fade-in { from { opacity: 0; } }
+
+/* ---------- phones: keep the box, drop the heavy loops ---------- */
+@media (max-width: 1100px) {
+  /* the CTA stats column is too narrow for three side-by-side figures */
+  .page-index .x-cta .x-stage__stats { grid-template-columns: 1fr !important; }
+  /* not enough room in the panel: the watermark would cross a hairline */
+  .page-index .x-cta .x-cta__stage::after { display: none !important; }
+}
+@media (max-width: 900px) {
+  /* the panel is one column now: park the signature opposite the stats so
+     the framed box never shows a blank half */
+  .page-index .x-cta .x-cta__side { justify-items: stretch; }
+  .page-index .x-cta .x-cta__sig { margin-inline-start: auto; }
+  /* let each stat line use the full width of the box: figure one side, label the other */
+  .page-index .x-cta .x-stage__stats > div {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 18px;
+  }
+  .page-index .x-cta .x-stage__stats dd { margin: 0; text-align: end; }
+}
+@media (max-width: 700px) {
+  .page-index .x-cta { padding-inline: 10px !important; }
+  .page-index .x-cta .x-cta__stage { border-radius: 3px !important; }
+  .page-index .x-cta .x-cta__grid { padding: 40px 18px !important; }
+  .page-index .x-cta .x-stage__sparks,
+  .page-index .x-cta .x-cta__grid::before,
+  .page-index .x-cta .x-cta__stage::after { display: none !important; }
+  .page-index .x-cta .x-cta__stage::before { animation: none !important; }
+  .page-index .x-cta .x-cta__grid::after { inset: 8px; background-size: 20px 1px, 1px 20px, 20px 1px, 1px 20px, 20px 1px, 1px 20px, 20px 1px, 1px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-index .x-cta *,
+  .page-index .x-cta *::before,
+  .page-index .x-cta *::after { animation: none !important; transition: none !important; }
+  html.js .page-index .x-cta:not(.cx-in) .x-cta__stage { opacity: 1; transform: none; clip-path: none; }
+  .page-index .x-cta .x-stage__sparks,
+  .page-index .x-cta .x-cta__grid::before,
+  .page-index .x-cta .x-cta__stage::before { display: none !important; }
+}
+
+/* ---- Right side redesign: framed "credentials" panel with stat cards ---- */
+.page-index .x-cta .x-cta__side {
+  position: relative; z-index: 2; display: grid; gap: 18px; align-content: center;
+  padding: clamp(20px, 2.4vw, 32px);
+  border: 1px solid rgba(184, 149, 94, 0.38); border-radius: 18px;
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(236, 211, 160, 0.12), transparent 60%),
+    linear-gradient(160deg, rgba(30, 26, 20, 0.85), rgba(11, 11, 10, 0.75));
+  box-shadow: inset 0 1px 0 rgba(236, 211, 160, 0.18), 0 20px 50px -20px rgba(0,0,0,0.8), 0 0 40px -18px rgba(184,149,94,0.5);
+}
+.page-index .x-cta .x-cta__side::before {
+  content: "Why trust us"; justify-self: start;
+  font: 600 0.68rem/1 var(--fs-sans, sans-serif); letter-spacing: 0.32em; text-transform: uppercase;
+  color: #ecd3a0; padding: 7px 12px; border: 1px solid rgba(184,149,94,0.45); border-radius: 999px;
+  background: rgba(184,149,94,0.1);
+}
+.page-index .x-cta .x-cta__sig {
+  justify-self: center; max-width: 220px; margin: 0 !important; padding-bottom: 14px;
+  border-bottom: 1px dashed rgba(184,149,94,0.35);
+}
+.page-index .x-cta .x-cta__side .x-stage__stats {
+  display: grid !important; grid-template-columns: 1fr !important; gap: 12px !important; margin: 0 !important;
+}
+.page-index .x-cta .x-cta__side .x-stage__stats > div {
+  position: relative; display: grid !important; grid-template-columns: 52px 1fr; grid-template-rows: auto auto;
+  column-gap: 16px; align-items: center; text-align: start !important;
+  padding: 14px 18px !important; border: 1px solid rgba(184,149,94,0.3) !important; border-radius: 14px;
+  background: linear-gradient(90deg, rgba(184,149,94,0.14), rgba(184,149,94,0.03));
+  overflow: hidden; transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+.page-index .x-cta .x-cta__side .x-stage__stats > div::before {
+  grid-row: 1 / span 2; width: 52px; height: 52px; border-radius: 50%;
+  display: grid; place-items: center; font: 900 1.1rem/1 "Font Awesome 5 Free", "Font Awesome 6 Free";
+  color: #0b0b0a; background: linear-gradient(135deg, #ecd3a0, #b8955e 60%, #7e6034);
+  box-shadow: 0 0 0 4px rgba(184,149,94,0.15), 0 8px 20px -6px rgba(184,149,94,0.6);
+}
+.page-index .x-cta .x-cta__side .x-stage__stats > div:nth-child(1)::before { content: "\f5c9"; }
+.page-index .x-cta .x-cta__side .x-stage__stats > div:nth-child(2)::before { content: "\f005"; }
+.page-index .x-cta .x-cta__side .x-stage__stats > div:nth-child(3)::before { content: "\f0c0"; }
+.page-index .x-cta .x-cta__side .x-stage__stats > div::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(236,211,160,0.18) 50%, transparent 70%);
+  transform: translateX(-120%); transition: transform .9s ease;
+}
+.page-index .x-cta .x-cta__side .x-stage__stats > div:hover {
+  transform: translateX(-4px); border-color: rgba(236,211,160,0.65) !important;
+  box-shadow: 0 10px 30px -12px rgba(184,149,94,0.6);
+}
+.page-index .x-cta .x-cta__side .x-stage__stats > div:hover::after { transform: translateX(120%); }
+.page-index .x-cta .x-cta__side .x-stage__stats dt {
+  grid-column: 2; font-size: clamp(1.6rem, 2.2vw, 2rem) !important; line-height: 1 !important; margin: 0 !important;
+  background: linear-gradient(180deg, #fff6e0, #ecd3a0 50%, #b8955e); -webkit-background-clip: text; background-clip: text; color: transparent !important;
+}
+.page-index .x-cta .x-cta__side .x-stage__stats dt i { color: #ecd3a0; font-size: .6em; margin-inline-start: 6px; -webkit-text-fill-color: #ecd3a0; }
+.page-index .x-cta .x-cta__side .x-stage__stats dd {
+  grid-column: 2; margin: 4px 0 0 !important; text-align: start !important;
+  font-size: 0.72rem !important; letter-spacing: 0.18em; text-transform: uppercase;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-index .x-cta .x-cta__side .x-stage__stats > div, .page-index .x-cta .x-cta__side .x-stage__stats > div::after { transition: none; }
+}
+/* fixes: solid gold numbers, consistent icon, wider panel */
+.page-index .x-cta .x-cta__side .x-stage__stats dt,
+.page-index .x-cta .x-cta__side .x-stage__stats dt span {
+  background: none !important; -webkit-text-fill-color: #ecd3a0 !important; color: #ecd3a0 !important;
+  text-shadow: 0 0 18px rgba(236,211,160,0.35); align-self: end;
+}
+.page-index .x-cta .x-cta__side .x-stage__stats dd { align-self: start; }
+.page-index .x-cta .x-cta__side .x-stage__stats > div:nth-child(3)::before { content: "\f004"; }
+@media (min-width: 901px) {
+  .page-index .x-cta .x-cta__grid { grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr) !important; }
+}
+.page-index .x-cta .x-cta__side .x-stage__stats > div:nth-child(3)::before { content: "\f030"; font-weight: 900; }
+.page-index .x-cta .x-cta__side .x-stage__stats dt { font-size: clamp(1.9rem, 2.6vw, 2.4rem) !important; }

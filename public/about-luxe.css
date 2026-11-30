@@ -1,0 +1,89 @@
+/* About — polish on the existing design (no new frame/background):
+   CTA-style touches on the existing elements, same palette. */
+@property --ab-a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+
+/* title: small gold tooth rule under the heading, like the CTA */
+.page-index .ab2 .ab2__title { position: relative; padding-bottom: 26px; }
+.page-index .ab2 .ab2__title::after {
+  content: "\f5c9"; position: absolute; inset-inline-start: 0; bottom: -6px;
+  font: 900 13px/1 "Font Awesome 5 Free", "Font Awesome 6 Free"; color: var(--fs-gold);
+  padding-inline-end: 14px;
+  background: linear-gradient(90deg, transparent, transparent) ;
+}
+.page-index .ab2 .ab2__title::before {
+  content: ""; position: absolute; inset-inline-start: 26px; bottom: 0; width: 90px; height: 1px;
+  background: linear-gradient(90deg, var(--fs-gold), transparent);
+}
+
+/* primary button: shine sweep + lift, like the CTA button */
+.page-index .ab2 .ab2__btn::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, rgba(255,246,222,0.45) 50%, transparent 70%);
+  transform: translateX(-120%); animation: ab-sweep 3.8s ease-in-out infinite;
+}
+.page-index .ab2 .ab2__btn > * { position: relative; z-index: 2; }
+.page-index .ab2 .ab2__btn, .page-index .ab2 .ab2__ghost { transition: color .5s ease, border-color .5s ease, transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s ease; }
+.page-index .ab2 .ab2__btn:hover, .page-index .ab2 .ab2__ghost:hover {
+  transform: translateY(-3px); box-shadow: 0 22px 40px -20px rgba(28,25,21,.7), 0 0 30px -12px rgba(184,149,94,.7);
+}
+@keyframes ab-sweep { 0% { transform: translateX(-120%); } 60%, 100% { transform: translateX(120%); } }
+
+/* stat card: a gold light circles its edge */
+.page-index .ab2 .ab2__stat::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; padding: 1px;
+  background: conic-gradient(from var(--ab-a), transparent 0deg, transparent 290deg, rgba(184,149,94,.5) 325deg, #ecd3a0 350deg, transparent 358deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+  animation: ab-orbit 7s linear infinite;
+}
+@keyframes ab-orbit { to { --ab-a: 360deg; } }
+.page-index .ab2 .ab2__stat b { text-shadow: 0 0 18px rgba(236,211,160,.35); }
+
+/* signature: soft gold glow */
+.page-index .ab2 .ab2__sign { filter: drop-shadow(0 0 10px rgba(184,149,94,.35)); transition: transform .6s ease; }
+.page-index .ab2 .ab2__sign:hover { transform: rotate(-4deg) scale(1.05); }
+
+/* photo: gentle zoom on hover */
+.page-index .ab2 .ab2__inset { aspect-ratio: 4 / 3; height: auto !important; }
+.page-index .ab2 .ab2__inset img { width: 100% !important; height: 100% !important; object-fit: cover; object-position: center; }
+.page-index .ab2 .ab2__media:hover .ab2__photo img { scale: 0.97; }
+
+/* services: lift + gold shadow on hover */
+.page-index .ab2 .ab2__services a { transition: color .5s ease, transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s ease; }
+.page-index .ab2 .ab2__services a:hover { transform: translateY(-2px); box-shadow: 0 18px 34px -18px rgba(28,25,21,.7), 0 0 26px -12px rgba(184,149,94,.6); z-index: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-index .ab2 .ab2__btn::after, .page-index .ab2 .ab2__stat::after { animation: none; }
+}
+
+/* v4: light, eye-catching boxes & buttons (no black fills) */
+.page-index .ab2 .ab2__services a::before {
+  background: linear-gradient(135deg, rgba(255,250,240,.95), rgba(236,211,160,.55));
+}
+.page-index .ab2 .ab2__services a:hover, .page-index .ab2 .ab2__services a:focus-visible { color: var(--fs-ink); }
+.page-index .ab2 .ab2__services a::after {
+  content: ""; position: absolute; inset-inline-start: 0; bottom: 0; height: 2px; width: 100%;
+  background: linear-gradient(90deg, var(--fs-gold), #ecd3a0, var(--fs-gold));
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s cubic-bezier(.7,0,.2,1);
+}
+.page-index .ab2 .ab2__services a:hover::after { transform: scaleX(1); }
+.page-index .ab2 .ab2__services a:hover .ab2__ico {
+  background: var(--fs-gold); color: var(--fs-ivory); border-color: var(--fs-gold);
+  box-shadow: 0 0 0 6px rgba(184,149,94,.15); animation: ab-pulse 1.6s ease-out infinite;
+}
+.page-index .ab2 .ab2__services a:hover { box-shadow: 0 18px 34px -20px rgba(126,96,52,.55); }
+.page-index .ab2 .ab2__go { color: var(--fs-gold-deep); }
+@keyframes ab-pulse { 0% { box-shadow: 0 0 0 0 rgba(184,149,94,.45); } 100% { box-shadow: 0 0 0 12px rgba(184,149,94,0); } }
+
+.page-index .ab2 .ab2__btn {
+  background: linear-gradient(120deg, var(--fs-gold-deep), var(--fs-gold), #ecd3a0, var(--fs-gold));
+  background-size: 250% 100%; color: var(--fs-ivory); animation: ab-flow 6s ease-in-out infinite;
+  box-shadow: 0 14px 30px -16px rgba(126,96,52,.8);
+}
+.page-index .ab2 .ab2__btn::before { background: var(--fs-ivory); }
+.page-index .ab2 .ab2__btn:hover { color: var(--fs-gold-deep); }
+.page-index .ab2 .ab2__ghost { border-color: var(--fs-gold); color: var(--fs-gold-deep); background: rgba(255,250,240,.4); }
+.page-index .ab2 .ab2__ghost::before { background: linear-gradient(120deg, var(--fs-gold), #ecd3a0); }
+.page-index .ab2 .ab2__ghost:hover { color: var(--fs-ivory); }
+@keyframes ab-flow { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@media (prefers-reduced-motion: reduce) { .page-index .ab2 .ab2__btn, .page-index .ab2 .ab2__services a:hover .ab2__ico { animation: none; } }

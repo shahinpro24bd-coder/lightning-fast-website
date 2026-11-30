@@ -1,0 +1,44 @@
+/* Shared performance layer, loaded after every page stylesheet.
+   On phones and touch screens, frosted-glass blur behind cards is the most
+   expensive thing to redraw while scrolling; the cards are already almost
+   opaque, so they keep their look without it. */
+@media (hover: none), (max-width: 900px) {
+  *, *::before, *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* Faster reveals: content shows quickly instead of fading in slowly. */
+html.js [data-reveal] {
+  translate: 0 12px;
+  transition-duration: .45s, .45s, .45s, .3s, .3s, .3s, .3s, .3s !important;
+  transition-delay: calc(var(--d, 0s) * .4), calc(var(--d, 0s) * .4), calc(var(--d, 0s) * .4), 0s, 0s, 0s, 0s, 0s !important;
+}
+html.js .x-line > [data-reveal] { transition-duration: .6s !important; }
+html.js .x-tcard[data-reveal] .x-tcard__media,
+html.js .x-tcard[data-reveal] .x-tcard__media img { transition-duration: .6s !important; transition-delay: 0s !important; }
+html.js .x-stage__stats[data-reveal] > div > * { transition-duration: .45s !important; }
+
+/* Quick entrances everywhere on the page: no long waits before content shows. */
+main *, main *::before, main *::after { transition-delay: 0s !important; transition-duration: .4s !important; }
+html.js .x-anim.is-in { animation-duration: .5s !important; animation-delay: 0s !important; }
+html.js .x-anim.is-in [class*="__icon"] { animation-duration: .4s !important; animation-delay: 0s !important; }
+.x-hero__doctor, .page-index .x-hero__doctor { animation-duration: .7s !important; animation-delay: 0s !important; }
+
+/* Lite mode (low-end devices, phones): keep the look, drop the costly
+   decorations — looping animations, blend modes, blur and moving lights. */
+html.lite *, html.lite *::before, html.lite *::after {
+  animation-iteration-count: 1 !important;
+  backdrop-filter: none !important;
+  mix-blend-mode: normal !important;
+  will-change: auto !important;
+}
+html.lite .hl, html.lite .hl-card::after,
+html.lite .h-cursor, html.lite [class*="cursor"], html.lite [class*="__glow"],
+html.lite [class*="__beam"], html.lite [class*="__scan"] { display: none !important; }
+html.lite .hl-card { animation: none !important; }
+html.lite .lm-header__bar::before { animation: none !important; }
+html.lite .x-tr__marquee *, html.lite .h-ribbon *, html.lite .h-reviews__marquee * { animation-iteration-count: infinite !important; }
+html.lite { scroll-behavior: auto !important; }
+html.lite [class*="aurora"] { animation: none !important; }
