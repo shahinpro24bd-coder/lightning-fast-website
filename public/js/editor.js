@@ -125,6 +125,39 @@
     }
   });
 
+  /* Menu links open the other page inside the editor, still editable.
+     Double-click a menu link to edit its words instead. */
+  var PAGES = ["index", "about", "service", "appoinment", "contact"];
+  function pageOf(a) {
+    if (!a || a.target === "_blank") return null;
+    var u;
+    try { u = new URL(a.getAttribute("href") || "", location.href); } catch (e) { return null; }
+    if (u.origin !== location.origin) return null;
+    var slug = u.pathname.replace(/^\/+/, "").replace(/\.html$/, "").replace(/^site\//, "") || "index";
+    return PAGES.indexOf(slug) >= 0 ? slug : null;
+  }
+  var navTimer = null;
+  document.addEventListener("click", function (event) {
+    var a = event.target.closest && event.target.closest("a[href]");
+    var slug = pageOf(a);
+    if (!slug) return;
+    var onText = event.target.closest(".cms-inline-text");
+    var inMenu = a.closest("header, nav, footer, .lm-header, .lm-footer");
+    if (onText && !inMenu) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.detail > 1) return;
+    clearTimeout(navTimer);
+    navTimer = setTimeout(function () { send({ type: "navigate", page: slug }); }, onText ? 280 : 0);
+  }, true);
+  document.addEventListener("dblclick", function (event) {
+    var text = event.target.closest && event.target.closest(".cms-inline-text");
+    if (!text) return;
+    clearTimeout(navTimer);
+    event.preventDefault();
+    text.focus();
+  }, true);
+
   document.addEventListener(
     "click",
     function (event) {

@@ -200,6 +200,10 @@ function Editor({ onSignOut, onBack, initialPage }: { onSignOut: () => void; onB
         setLang(data.lang);
         return;
       }
+      if (data.type === "navigate" && typeof data.page === "string") {
+        if (PAGES.some((p) => p.slug === data.page)) navigateRef.current(data.page);
+        return;
+      }
       if (data.type === "images" && Array.isArray(data.images)) {
         setImages(data.images);
         return;
@@ -236,6 +240,9 @@ function Editor({ onSignOut, onBack, initialPage }: { onSignOut: () => void; onB
     setStatus({ tone: "ok", message: "Original content restored." });
     frameRef.current?.contentWindow?.location.reload();
   }
+
+  const navigateRef = useRef<(page: string) => void>(() => {});
+  navigateRef.current = (next: string) => switchTo({ page: next });
 
   function switchTo(next: { page?: string; lang?: string }) {
     if (dirtyCount && !window.confirm("You have unsaved changes. Continue without saving?")) return;
