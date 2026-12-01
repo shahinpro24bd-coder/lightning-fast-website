@@ -6,6 +6,7 @@ const darkBtn =
   "inline-flex items-center gap-1.5 rounded-[3px] border border-white/40 px-3 py-1.5 text-sm text-[#f4efe6] transition hover:bg-white/10";
 import { Button } from "@/components/ui/button";
 import { AdminDashboard } from "@/components/admin/AdminDashboard";
+import { primeSharedEdits, pushSharedEdit } from "@/lib/shared-edits";
 
 const PAGES = [
   { slug: "index", label: "Home" },
@@ -33,8 +34,9 @@ function readContent(): LocalContent {
   }
 }
 
-function writeContent(next: LocalContent) {
+function writeContent(next: LocalContent): Promise<boolean> {
   window.localStorage.setItem(CONTENT_KEY, JSON.stringify(next));
+  return pushSharedEdit(CONTENT_KEY, next);
 }
 
 export const Route = createFileRoute("/admin")({
@@ -63,7 +65,10 @@ function AdminPage() {
   useEffect(() => {
     // The sign-in cookie is httpOnly, so the server is asked who is signed in.
     fetch("/api/public/admin/session", { credentials: "same-origin" })
-      .then((res) => setAuthed(res.ok))
+      .then(async (res) => {
+        if (res.ok) await primeSharedEdits();
+        setAuthed(res.ok);
+      })
       .catch(() => setAuthed(false))
       .finally(() => setChecked(true));
   }, []);
@@ -80,7 +85,7 @@ function AdminPage() {
   if (!checked) return null;
   if (!authed)
     return (
-      <LoginScreen onSuccess={() => setAuthed(true)} />
+      <LoginScreen onSuccess={() => void primeSharedEdits().then(() => setAuthed(true))} />
     );
   if (editing)
     return <Editor initialPage={editing} onBack={() => setEditing(null)} onSignOut={signOut} />;
@@ -181,14 +186,14 @@ function Editor({ onSignOut, onBack, initialPage }: { onSignOut: () => void; onB
     try {
       const current = readContent();
       current.images[slot] = dataUrl;
-      writeContent(current);
+      if (!(await writeContent(current))) throw new Error("save failed");
       frameRef.current?.contentWindow?.postMessage(
         { source: "cms-admin", type: "image-saved", slot, url: dataUrl },
         "*",
       );
-      setStatus({ tone: "ok", message: "Image updated in this browser." });
+      setStatus({ tone: "ok", message: "Image saved on the website." });
     } catch {
-      setStatus({ tone: "error", message: "Browser storage is full. Could not save the image." });
+      setStatus({ tone: "error", message: "Could not save the image. Please try again." });
     }
   }, []);
 
@@ -218,24 +223,26 @@ function Editor({ onSignOut, onBack, initialPage }: { onSignOut: () => void; onB
     return () => window.removeEventListener("message", onMessage);
   }, [saveImage]);
 
-  function handleSave() {
+  async function handleSave() {
     if (!dirtyCount) return;
+    setStatus({ tone: "busy", message: "Saving…" });
     try {
       const current = readContent();
       const forLang = { ...(current.langs[lang] ?? {}) };
       for (const [key, value] of Object.entries(dirty)) forLang[key] = value;
       current.langs[lang] = forLang;
-      writeContent(current);
+      if (!(await writeContent(current))) throw new Error("save failed");
       setDirty({});
-      setStatus({ tone: "ok", message: "Changes saved in this browser." });
+      setStatus({ tone: "ok", message: "Changes saved — live for every visitor." });
     } catch {
       setStatus({ tone: "error", message: "Could not save changes." });
     }
   }
 
   function handleReset() {
-    if (!window.confirm("Delete all website content changes saved in this browser?")) return;
+    if (!window.confirm("Delete all website content changes?")) return;
     window.localStorage.removeItem(CONTENT_KEY);
+    void pushSharedEdit(CONTENT_KEY, undefined);
     setDirty({});
     setStatus({ tone: "ok", message: "Original content restored." });
     frameRef.current?.contentWindow?.location.reload();

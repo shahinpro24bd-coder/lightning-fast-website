@@ -33,29 +33,22 @@ export const Route = createFileRoute("/api/public/admin/account")({
           );
         }
 
-        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-
-        const check = await supabaseAdmin.rpc("admin_verify", {
-          p_username: signedInAs,
-          p_password: currentPassword,
-        });
-        if (check.error) {
-          console.error("Account update check failed:", check.error.message);
-          return Response.json({ error: "Could not verify the current password." }, { status: 502 });
-        }
-        if (!check.data) {
-          return Response.json({ error: "Current password is wrong." }, { status: 401 });
-        }
-
-        const update = await supabaseAdmin.rpc("admin_set_password", {
-          p_username: signedInAs,
+        const { publicDb } = await import("@/lib/public-db.server");
+        const { readCookie } = await import("@/lib/admin-session.server");
+        const { data, error } = await publicDb.rpc("admin_change_account", {
+          p_token: readCookie(request) ?? "",
+          p_current: currentPassword,
           p_new_username: nextUsername || signedInAs,
           p_new_password: nextPassword || "",
         });
-        if (update.error) {
-          console.error("Could not update the admin account:", update.error.message);
+        if (error) {
+          console.error("Could not update the admin account:", error.message);
           return Response.json({ error: "Could not update the account." }, { status: 502 });
         }
+        if (data === "wrong") {
+          return Response.json({ error: "Current password is wrong." }, { status: 401 });
+        }
+        if (data !== "ok") return Response.json({ error: "Not signed in." }, { status: 401 });
 
         return Response.json({ ok: true, username: nextUsername || signedInAs });
       },

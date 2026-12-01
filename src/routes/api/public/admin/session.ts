@@ -42,21 +42,15 @@ export const Route = createFileRoute("/api/public/admin/session")({
           return Response.json({ error: "Username and password are required." }, { status: 400 });
         }
 
-        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-        const { data, error } = await supabaseAdmin.rpc("admin_verify", {
-          p_username: username,
-          p_password: password,
-        });
-
-        if (error) {
-          console.error("Admin sign-in check failed:", error.message);
+        let token: string | null;
+        try {
+          token = await startAdminSession(username, password);
+        } catch {
           return Response.json({ error: "Sign in failed. Please try again." }, { status: 502 });
         }
-        if (!data) {
+        if (!token) {
           return Response.json({ error: "Wrong username or password." }, { status: 401 });
         }
-
-        const token = await startAdminSession(username);
         return Response.json(
           { ok: true, username },
           {

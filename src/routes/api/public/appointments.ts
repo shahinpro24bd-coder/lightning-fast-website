@@ -21,18 +21,14 @@ export const Route = createFileRoute("/api/public/appointments")({
           return Response.json({ error: booking.error }, { status: 400 });
         }
 
-        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-        const { data, error } = await supabaseAdmin
-          .from("appointment_requests")
-          .insert({
-            name: booking.value.name,
-            phone: booking.value.phone,
-            preferred_date: booking.value.preferredDate || null,
-            message: booking.value.message || null,
-            page: booking.value.page || null,
-          })
-          .select("id")
-          .single();
+        const { publicDb } = await import("@/lib/public-db.server");
+        const { data, error } = await publicDb.rpc("submit_appointment", {
+          p_name: booking.value.name,
+          p_phone: booking.value.phone,
+          p_date: booking.value.preferredDate || "",
+          p_message: booking.value.message || "",
+          p_page: booking.value.page || "",
+        });
 
         if (error || !data) {
           console.error("Booking could not be saved:", error?.message);
@@ -42,7 +38,7 @@ export const Route = createFileRoute("/api/public/appointments")({
           );
         }
 
-        return Response.json({ ok: true, id: data.id }, { status: 201 });
+        return Response.json({ ok: true, id: data }, { status: 201 });
       },
     },
   },

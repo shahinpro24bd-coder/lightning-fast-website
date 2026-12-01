@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { adminSessionUsername } from "@/lib/admin-session.server";
+import { adminSessionUsername, readCookie } from "@/lib/admin-session.server";
+import { publicDb } from "@/lib/public-db.server";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const LIST_LIMIT = 300;
@@ -15,11 +16,9 @@ export const Route = createFileRoute("/api/public/admin/requests")({
         const username = await adminSessionUsername(request);
         if (!username) return Response.json({ error: "Not signed in." }, { status: 401 });
 
-        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-        const { data, error } = await supabaseAdmin
-          .from("appointment_requests")
+        const { data, error } = await publicDb
+          .rpc("admin_list_requests", { p_token: readCookie(request) ?? "" })
           .select("id, name, phone, preferred_date, message, page, created_at, is_read")
-          .order("created_at", { ascending: false })
           .limit(LIST_LIMIT);
 
         if (error) {
@@ -42,11 +41,11 @@ export const Route = createFileRoute("/api/public/admin/requests")({
           return Response.json({ error: "Read state must be true or false." }, { status: 400 });
         }
 
-        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-        const { error } = await supabaseAdmin
-          .from("appointment_requests")
-          .update({ is_read: fields.read })
-          .eq("id", id);
+        const { error } = await publicDb.rpc("admin_mark_request", {
+          p_token: readCookie(request) ?? "",
+          p_id: id,
+          p_read: fields.read,
+        });
 
         if (error) {
           console.error("Could not update appointment request:", error.message);
@@ -65,11 +64,10 @@ export const Route = createFileRoute("/api/public/admin/requests")({
         const id = typeof fields.id === "string" ? fields.id : "";
         if (!UUID_RE.test(id)) return Response.json({ error: "Unknown request." }, { status: 400 });
 
-        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-        const { error } = await supabaseAdmin
-          .from("appointment_requests")
-          .delete()
-          .eq("id", id);
+        const { error } = await publicDb.rpc("admin_delete_request", {
+          p_token: readCookie(request) ?? "",
+          p_id: id,
+        });
 
         if (error) {
           console.error("Could not delete appointment request:", error.message);

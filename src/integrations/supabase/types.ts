@@ -20,6 +20,7 @@ export type Database = {
           updated_at: string
           username: string
         }
+        ComputedFields: never
         Insert: {
           password_hash: string
           updated_at?: string
@@ -39,6 +40,7 @@ export type Database = {
           token_hash: string
           username: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at: string
@@ -64,6 +66,7 @@ export type Database = {
           phone: string
           preferred_date: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -86,11 +89,76 @@ export type Database = {
         }
         Relationships: []
       }
+      site_edits: {
+        Row: {
+          data: NonNullable<Json>
+          id: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          data?: NonNullable<Json>
+          id?: number
+          updated_at?: string
+        }
+        Update: {
+          data?: NonNullable<Json>
+          id?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      admin_change_account: {
+        Args: {
+          p_current: string
+          p_new_password: string
+          p_new_username: string
+          p_token: string
+        }
+        Returns: string
+      }
+      admin_delete_request: {
+        Args: { p_id: string; p_token: string }
+        Returns: boolean
+      }
+      admin_list_requests: {
+        Args: { p_token: string }
+        Returns: {
+          created_at: string
+          id: string
+          is_read: boolean
+          message: string | null
+          name: string
+          page: string | null
+          phone: string
+          preferred_date: string | null
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "appointment_requests"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      admin_login: {
+        Args: { p_password: string; p_username: string }
+        Returns: string
+      }
+      admin_logout: { Args: { p_token: string }; Returns: undefined }
+      admin_mark_request: {
+        Args: { p_id: string; p_read: boolean; p_token: string }
+        Returns: boolean
+      }
+      admin_save_site_edits: {
+        Args: { p_data: Json; p_token: string }
+        Returns: boolean
+      }
+      admin_session_user: { Args: { p_token: string }; Returns: string }
       admin_set_password: {
         Args: {
           p_new_password: string
@@ -102,6 +170,17 @@ export type Database = {
       admin_verify: {
         Args: { p_password: string; p_username: string }
         Returns: boolean
+      }
+      get_site_edits: { Args: Record<PropertyKey, never>; Returns: Json }
+      submit_appointment: {
+        Args: {
+          p_date: string
+          p_message: string
+          p_name: string
+          p_page: string
+          p_phone: string
+        }
+        Returns: string
       }
     }
     Enums: {

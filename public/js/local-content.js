@@ -1,5 +1,5 @@
 /* Local content overrides.
-   Edits made in /admin are stored in this browser (localStorage) and applied
+   Edits made in /admin are saved on the server (window.__SITE_EDITS__) and applied
    here on every page load, so no server, database or API key is needed. */
 (function () {
   "use strict";
@@ -7,9 +7,7 @@
 
   function read() {
     try {
-      var raw = localStorage.getItem(KEY);
-      if (!raw) return null;
-      var data = JSON.parse(raw);
+      var data = window.__SITE_EDITS__ ? window.__SITE_EDITS__[KEY] : JSON.parse(localStorage.getItem(KEY) || "null");
       if (!data || typeof data !== "object") return null;
       return data;
     } catch (err) {
@@ -92,6 +90,7 @@
 
   function readJson(key) {
     try {
+      if (window.__SITE_EDITS__) return window.__SITE_EDITS__[key] || null;
       return JSON.parse(localStorage.getItem(key) || "null");
     } catch (err) {
       return null;

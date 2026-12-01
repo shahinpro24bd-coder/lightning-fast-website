@@ -37,3 +37,4 @@ use the editor.
 - public/hero-fast.css loads last on every page and removes slow hero reveals; why: the first screen must appear at once.
 - Treatment card photos (public/img/service-*.webp, 800x600) render as real CSS backgrounds, never data-lazy-bg; why: lazy loading made the treatment section appear late.
 - public/hero-fast.css caps every [data-reveal]/[data-au] transition at .35s with no delay; why: sections must not wait on slow fades.
+- Admin edits (texts, photos, contact, services, FAQs) live in the `site_edits` row and load via `/api/public/site-edits?format=js`; all admin/booking DB access uses the publishable key plus token-checking security-definer RPCs (`src/lib/public-db.server.ts`); why: the site is hosted on Vercel, where no service-role key exists.

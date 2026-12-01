@@ -1,3 +1,4 @@
+import { pushSharedEdit } from "./shared-edits";
 /** Browser-only storage for the admin panel (no server needed). */
 
 export type ContactInfo = {
@@ -94,6 +95,7 @@ export function load<T>(key: string, fallback: T): T {
 
 export function save<T>(key: string, value: T) {
   window.localStorage.setItem(key, JSON.stringify(value));
+  void pushSharedEdit(key, value);
 }
 
 export function newId() {

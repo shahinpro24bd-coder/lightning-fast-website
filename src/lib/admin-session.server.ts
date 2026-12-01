@@ -4,7 +4,7 @@
  * The browser never holds the admin password: the sign-in route checks it once,
  * then hands the browser an httpOnly cookie whose *hash* is what gets stored.
  */
-import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import { publicDb } from "@/lib/public-db.server";
 
 export const ADMIN_COOKIE = "lama_admin_session";
 const SESSION_HOURS = 12;
@@ -59,29 +59,18 @@ export function isHttps(request: Request): boolean {
   }
 }
 
-/** Stores a new session and returns the token to give the browser. */
-export async function startAdminSession(username: string): Promise<string> {
-  const token = newSessionToken();
-  const tokenHash = await hashToken(token);
-  const expiresAt = new Date(Date.now() + SESSION_HOURS * 3600_000).toISOString();
-
-  const { error } = await supabaseAdmin
-    .from("admin_sessions")
-    .insert({ token_hash: tokenHash, username, expires_at: expiresAt });
-
+/** Signs in; returns the session token for the cookie, or null on wrong details. */
+export async function startAdminSession(username: string, password: string): Promise<string | null> {
+  const { data, error } = await publicDb.rpc("admin_login", { p_username: username, p_password: password });
   if (error) {
     console.error("Could not start admin session:", error.message);
     throw new Error("Could not start the admin session.");
   }
-  return token;
+  return (data as string | null) || null;
 }
 
 export async function endAdminSession(token: string): Promise<void> {
-  const tokenHash = await hashToken(token);
-  const { error } = await supabaseAdmin
-    .from("admin_sessions")
-    .delete()
-    .eq("token_hash", tokenHash);
+  const { error } = await publicDb.rpc("admin_logout", { p_token: token });
   if (error) console.error("Could not end admin session:", error.message);
 }
 
@@ -89,23 +78,10 @@ export async function endAdminSession(token: string): Promise<void> {
 export async function adminSessionUsername(request: Request): Promise<string | null> {
   const token = readCookie(request);
   if (!token) return null;
-
-  const tokenHash = await hashToken(token);
-  const { data, error } = await supabaseAdmin
-    .from("admin_sessions")
-    .select("username, expires_at")
-    .eq("token_hash", tokenHash)
-    .maybeSingle();
-
+  const { data, error } = await publicDb.rpc("admin_session_user", { p_token: token });
   if (error) {
     console.error("Admin session lookup failed:", error.message);
     return null;
   }
-  if (!data) return null;
-
-  if (new Date(data.expires_at).getTime() <= Date.now()) {
-    await endAdminSession(token);
-    return null;
-  }
-  return data.username;
+  return (data as string | null) || null;
 }
