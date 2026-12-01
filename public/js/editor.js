@@ -139,6 +139,7 @@
   var navTimer = null;
   document.addEventListener("click", function (event) {
     var a = event.target.closest && event.target.closest("a[href]");
+    if (!a || a.hasAttribute("data-lang") || event.target.closest("img[data-ik]")) return;
     var slug = pageOf(a);
     if (!slug) return;
     var onText = event.target.closest(".cms-inline-text");
