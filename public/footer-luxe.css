@@ -52,4 +52,17 @@
 .lm-footer__bottom { border-top: 1px solid rgba(184,149,94,0.25) !important; position: relative; }
 .lm-footer__copy, .lm-footer__credit { color: rgba(236,231,223,0.6) !important; }
 .lm-footer__credit a { color: #ecd3a0 !important; margin-inline-start: 6px; }
+
+/* Small gold pill that opens the admin panel. */
+.lm-footer a.lm-footer__admin { display: inline-flex; align-items: center; gap: 8px; margin-inline-start: 18px; padding: 7px 14px;
+  border: 1px solid rgba(184,149,94,0.45); color: #ecd3a0 !important; vertical-align: middle;
+  font-size: .7rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; text-decoration: none;
+  background: linear-gradient(160deg, rgba(184,149,94,0.12), rgba(184,149,94,0.03)); transition: all .3s ease; }
+.lm-footer__admin svg { flex: none; }
+.lm-footer__admin i { color: #ecd3a0 !important; font-size: .85em; }
+.lm-footer a.lm-footer__admin:hover { color: #0b0b0a !important; border-color: transparent; transform: translateY(-2px);
+  background: linear-gradient(135deg, #ecd3a0, #b8955e 60%, #7e6034); box-shadow: 0 10px 24px -8px rgba(184,149,94,0.6); }
+.lm-footer a.lm-footer__admin:hover svg { stroke: #0b0b0a; }
+.lm-footer a.lm-footer__admin:hover i { color: #0b0b0a !important; }
+@media (max-width: 600px) { .lm-footer__admin { margin-inline-start: 0; margin-block-start: 12px; } }
 @media (prefers-reduced-motion: reduce) { .lm-footer::before { animation: none; } }

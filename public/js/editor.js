@@ -11,6 +11,7 @@
     ".cms-inline-text:hover{background:rgba(201,163,106,.18)}" +
     ".cms-inline-text:focus{outline:0;background:rgba(255,255,255,.95)!important;color:#17140f!important;border-style:solid;box-shadow:0 0 0 3px rgba(201,163,106,.35)}" +
     "[data-ck-attr]:hover{outline:2px dashed #c9a36a!important;outline-offset:2px;cursor:text}" +
+    "[data-no-edit],[data-no-edit] [data-ck-attr]{outline:0!important;cursor:pointer}" +
     "[data-ik],[data-ik-bg]{cursor:pointer;outline:3px dashed #c9a36a!important;outline-offset:-3px;transition:filter .15s}" +
     "[data-ik]:hover,[data-ik-bg]:hover{filter:brightness(.75)}" +
     ".cms-inline-text:empty:before{content:'Text';color:#8a7f6e}";
@@ -57,7 +58,10 @@
     });
   }
 
-  document.querySelectorAll("[data-ck]").forEach(makeTextEditable);
+  document.querySelectorAll("[data-ck]").forEach(function (el) {
+    if (el.closest("[data-no-edit]")) return;
+    makeTextEditable(el);
+  });
 
   /* Form hints (placeholder) are typed straight into the field. */
   document.querySelectorAll("input[data-ck-attr],textarea[data-ck-attr]").forEach(function (f) {
