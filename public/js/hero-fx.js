@@ -32,7 +32,7 @@
 
   /* ---- Title: first line rises letter by letter (Latin scripts only) ---- */
   (function splitTitle() {
-    if (rtl) return;
+    if (rtl || window.__SITE_EDIT__) return;
     var line = hero.querySelector(".x-hero__title .x-line > span:not(.x-fx-chars)");
     if (!line || line.querySelector(".x-fx-c")) return;
     var text = line.textContent || "";

@@ -11,7 +11,7 @@
   function el(tag, cls, html) { var e = document.createElement(tag); e.className = cls; e.setAttribute("aria-hidden", "true"); if (html) e.innerHTML = html; return e; }
 
   function splitWords(h) {
-    if (h.dataset.lx || h.classList.contains("x-split") || h.querySelector(".x-split, [class*='char'], [class*='word']")) return false;
+    if (window.__SITE_EDIT__ || h.dataset.lx || h.classList.contains("x-split") || h.querySelector(".x-split, [class*='char'], [class*='word']")) return false;
     h.dataset.lx = "1";
     var i = 0;
     (function walk(node) {
@@ -112,7 +112,7 @@
     });
     // Numbers
     document.querySelectorAll("[data-count], .x-stat strong, .x-hero [class*='stat'] strong, .x-hero [class*='num']").forEach(function (n) {
-      if (n.children.length || RM || n.dataset.lxn) return; n.dataset.lxn = "1";
+      if (window.__SITE_EDIT__ || n.children.length || RM || n.dataset.lxn) return; n.dataset.lxn = "1";
       n.classList.add("lx-count"); observe(n);
     });
     // Footer

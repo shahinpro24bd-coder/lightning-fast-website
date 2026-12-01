@@ -265,7 +265,7 @@ export function renderPage(html: string, options: RenderOptions): string {
   let out = serialize(doc as never);
 
   const injected =
-    bodyScripts + (editMode ? '\n<script src="/js/editor.js" defer></script>\n' : "");
+    bodyScripts + (editMode ? '\n<script src="/js/editor.js"></script>\n' : "");
   if (injected) {
     const idx = out.lastIndexOf("</body>");
     out = idx === -1 ? out + injected : out.slice(0, idx) + injected + out.slice(idx);

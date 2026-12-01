@@ -86,7 +86,7 @@
   /* ---------- About: count the facts up once they are visible ---------- */
   function initCounters() {
     var nums = document.querySelectorAll("[data-count]");
-    if (!nums.length || reduce || !("IntersectionObserver" in window)) return;
+    if (window.__SITE_EDIT__ || !nums.length || reduce || !("IntersectionObserver" in window)) return;
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;

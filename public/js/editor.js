@@ -59,6 +59,30 @@
 
   document.querySelectorAll("[data-ck]").forEach(makeTextEditable);
 
+  /* Form hints (placeholder) are typed straight into the field. */
+  document.querySelectorAll("input[data-ck-attr],textarea[data-ck-attr]").forEach(function (f) {
+    var pair = (f.getAttribute("data-ck-attr") || "").split(";").filter(function (x) { return x.indexOf("placeholder:") === 0; })[0];
+    if (!pair) return;
+    var key = pair.slice("placeholder:".length);
+    f.style.outline = "1px dashed #c9a36a";
+    f.addEventListener("focus", function () { f.value = f.getAttribute("placeholder") || ""; });
+    f.addEventListener("input", function () { send({ type: "text", key: key, value: f.value }); });
+    f.addEventListener("blur", function () { f.setAttribute("placeholder", f.value); f.value = ""; });
+  });
+
+  /* Photo descriptions (alt) can be changed with a right-click on the photo. */
+  document.addEventListener("contextmenu", function (event) {
+    var img = event.target.closest && event.target.closest("img[data-ck-attr]");
+    if (!img) return;
+    var pair = (img.getAttribute("data-ck-attr") || "").split(";").filter(function (x) { return x.indexOf("alt:") === 0; })[0];
+    if (!pair) return;
+    event.preventDefault();
+    var next = window.prompt("Photo description", img.getAttribute("alt") || "");
+    if (next === null) return;
+    img.setAttribute("alt", next);
+    send({ type: "text", key: pair.slice(4), value: next });
+  });
+
   var picker = document.createElement("input");
   picker.type = "file";
   picker.accept = "image/*";

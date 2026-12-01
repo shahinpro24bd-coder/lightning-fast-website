@@ -11,7 +11,7 @@
     document.documentElement.classList.add("au-js");
 
     // Split only headings marked for word choreography; existing translation text is untouched.
-    root.querySelectorAll('[data-au="words"]').forEach(function (h) {
+    if (!window.__SITE_EDIT__) root.querySelectorAll('[data-au="words"]').forEach(function (h) {
       var i = 0;
       (function walk(node) {
         Array.prototype.slice.call(node.childNodes).forEach(function (n) {
@@ -31,7 +31,7 @@
     });
 
     function count(el) {
-      if (el.dataset.counted) return;
+      if (window.__SITE_EDIT__ || el.dataset.counted) return;
       el.dataset.counted = "1";
       var end = parseInt(el.getAttribute("data-count"), 10);
       if (isNaN(end) || RM) { el.textContent = el.getAttribute("data-count") || el.textContent; return; }
