@@ -1,6 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ExternalLink, ImagePlus, LogOut, RotateCcw, Save } from "lucide-react";
+import { ArrowLeft, LogOut } from "lucide-react";
+
+const darkBtn =
+  "inline-flex items-center gap-1.5 rounded-[3px] border border-white/40 px-3 py-1.5 text-sm text-[#f4efe6] transition hover:bg-white/10";
 import { Button } from "@/components/ui/button";
 import { AdminDashboard } from "@/components/admin/AdminDashboard";
 
@@ -152,7 +155,7 @@ function Editor({ onSignOut, onBack, initialPage }: { onSignOut: () => void; onB
   const [lang, setLang] = useState<string>("en");
   const [dirty, setDirty] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>({ tone: "idle", message: "" });
-  const [images, setImages] = useState<{ slot: string; url: string }[]>([]);
+  const [, setImages] = useState<{ slot: string; url: string }[]>([]);
   const fileRef = useRef<HTMLInputElement>(null);
   const pendingSlot = useRef<string | null>(null);
 
@@ -242,143 +245,77 @@ function Editor({ onSignOut, onBack, initialPage }: { onSignOut: () => void; onB
   }
 
   return (
-    <div lang="en" dir="ltr" className="flex h-dvh min-h-0 flex-col bg-muted">
-      <header className="grid shrink-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border bg-card px-3 py-3 sm:px-4 lg:flex lg:flex-wrap">
-        <div className="flex min-w-0 items-center gap-3">
-          <Button type="button" variant="outline" size="sm" onClick={onBack}>
-            ← Dashboard
-          </Button>
-          <select
-            aria-label="Page to edit"
-            value={page}
-            onChange={(e) => switchTo({ page: e.target.value })}
-            className="min-w-0 max-w-48 rounded-md border border-input bg-background px-2 py-1.5 text-sm text-foreground"
-          >
-            {PAGES.map((p) => (
-              <option key={p.slug} value={p.slug}>
-                {p.label}
-              </option>
-            ))}
-          </select>
+    <div lang="en" dir="ltr" className="flex h-dvh min-h-0 flex-col bg-[#0b0a08]">
+      <header className="sticky top-0 z-50 flex shrink-0 flex-wrap items-center gap-2.5 bg-[#17140f] px-4 py-3 text-[#f4efe6] shadow-[0_6px_20px_rgba(0,0,0,.25)]">
+        <button type="button" onClick={onBack} className={darkBtn}>
+          <ArrowLeft className="size-4" aria-hidden="true" /> Dashboard
+        </button>
+        <div className="mr-auto flex min-w-0 flex-col leading-tight">
+          <span className="truncate text-sm">
+            Editing:{" "}
+            <select
+              aria-label="Page to edit"
+              value={page}
+              onChange={(e) => switchTo({ page: e.target.value })}
+              className="cursor-pointer bg-transparent font-bold text-[#f4efe6] outline-hidden [&>option]:text-black"
+            >
+              {PAGES.map((p) => (
+                <option key={p.slug} value={p.slug}>{p.label}</option>
+              ))}
+            </select>
+          </span>
+          <small className="hidden text-xs opacity-65 md:inline">
+            Click any text to type · click any photo to replace it
+          </small>
         </div>
-
-        <div className="flex shrink-0 overflow-hidden rounded-md border border-input">
+        {status.message ? (
+          <span className={"text-xs " + (status.tone === "error" ? "text-red-400" : "text-[#c9a36a]")}>
+            {status.message}
+          </span>
+        ) : null}
+        <div className="flex overflow-hidden rounded-[3px] border border-white/40">
           {(
             [
               ["en", "English"],
               ["ar", "العربية"],
             ] as const
           ).map(([code, label]) => (
-            <Button
+            <button
               key={code}
               type="button"
-              variant={lang === code ? "default" : "ghost"}
-              size="sm"
               onClick={() => switchTo({ lang: code })}
-              className="rounded-none px-2.5"
+              className={"px-2.5 py-1 text-sm " + (lang === code ? "bg-[#c9a36a] text-[#17140f]" : "hover:bg-white/10")}
             >
               {label}
-            </Button>
+            </button>
           ))}
         </div>
-
-        <span className="col-span-2 min-w-0 text-xs text-muted-foreground lg:col-auto">
-          Dr. Lama Ghassan · {dirtyCount ? "Unsaved changes" : "Website editor"}
-        </span>
-
-        <div className="col-span-2 flex min-w-0 flex-wrap items-center justify-end gap-2 lg:col-auto lg:ml-auto">
-          {status.message ? (
-            <span
-              className={
-                "text-xs " +
-                (status.tone === "error" ? "text-destructive" : "text-muted-foreground")
-              }
-            >
-              {status.message}
-            </span>
-          ) : null}
-          <Button
-            type="button"
-            onClick={handleSave}
-            disabled={!dirtyCount || status.tone === "busy"}
-            size="sm"
-          >
-            <Save aria-hidden="true" />
-            Save{dirtyCount ? ` (${dirtyCount})` : ""}
-          </Button>
-          <Button type="button" onClick={handleReset} variant="ghost" size="sm">
-            <RotateCcw aria-hidden="true" />
-            Reset
-          </Button>
-          <a
-            href={`/${page}.html`}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground"
-          >
-            <ExternalLink className="size-4" aria-hidden="true" />
-            View site
-          </a>
-          <Button
-            type="button"
-            onClick={onSignOut}
-            variant="ghost"
-            size="sm"
-            className="text-muted-foreground"
-          >
-            <LogOut aria-hidden="true" />
-            Sign out
-          </Button>
-        </div>
+        <a href={`/${page}.html`} target="_blank" rel="noreferrer" className={darkBtn}>
+          View live
+        </a>
+        <button type="button" onClick={handleReset} className={darkBtn}>
+          Discard
+        </button>
+        <button
+          type="button"
+          onClick={handleSave}
+          disabled={!dirtyCount || status.tone === "busy"}
+          className="rounded-[3px] bg-[#c9a36a] px-4 py-1.5 text-sm font-semibold text-[#17140f] transition hover:bg-[#d8b781] disabled:opacity-60"
+        >
+          {status.tone === "busy" ? "Saving…" : dirtyCount ? `Save changes •` : "Saved"}
+        </button>
+        <button type="button" onClick={onSignOut} className={darkBtn} aria-label="Sign out">
+          <LogOut className="size-4" aria-hidden="true" />
+        </button>
       </header>
 
-      <div className="flex min-h-0 flex-1">
-        <iframe
-          ref={frameRef}
-          key={frameSrc}
-          src={frameSrc}
-          title="Dr. Lama Ghassan website preview"
-          className="min-h-0 min-w-0 flex-1 border-0 bg-background"
-        />
-        <aside className="hidden w-64 shrink-0 overflow-y-auto border-l border-border bg-card p-3 md:block">
-          <h2 className="mb-2 text-sm font-semibold text-card-foreground">
-            Images ({images.length})
-          </h2>
-          <ul className="space-y-3">
-            {images.map((img) => (
-              <li key={img.slot} className="rounded-md border border-border p-2">
-                <button
-                  type="button"
-                  onClick={() =>
-                    frameRef.current?.contentWindow?.postMessage(
-                      { source: "cms-admin", type: "scroll-to", slot: img.slot },
-                      "*",
-                    )
-                  }
-                  className="block w-full"
-                  title="Show on page"
-                >
-                  <img src={img.url} alt={img.slot} className="h-24 w-full rounded object-cover" />
-                </button>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="secondary"
-                  className="mt-2 w-full"
-                  disabled={status.tone === "busy"}
-                  onClick={() => {
-                    pendingSlot.current = img.slot;
-                    fileRef.current?.click();
-                  }}
-                >
-                  <ImagePlus aria-hidden="true" />
-                  Replace image
-                </Button>
-              </li>
-            ))}
-          </ul>
-        </aside>
-      </div>
+      <iframe
+        ref={frameRef}
+        key={frameSrc}
+        src={frameSrc}
+        title="Dr. Lama Ghassan website preview"
+        className="min-h-0 w-full flex-1 border-0 bg-background"
+      />
       <input
         ref={fileRef}
         type="file"
