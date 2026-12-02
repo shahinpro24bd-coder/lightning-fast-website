@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { adminSessionUsername, readCookie } from "@/lib/admin-session.server";
 import { publicDb } from "@/lib/public-db.server";
+import { forgetSiteEdits } from "@/lib/site-edits.server";
 
 const MAX_BYTES = 20_000_000;
 
@@ -48,6 +49,7 @@ export const Route = createFileRoute("/api/public/site-edits")({
           console.error("Could not save site edits:", error?.message);
           return Response.json({ error: "Could not save." }, { status: 502 });
         }
+        forgetSiteEdits();
         return Response.json({ ok: true });
       },
     },

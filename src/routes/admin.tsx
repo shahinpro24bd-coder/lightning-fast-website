@@ -159,16 +159,31 @@ function Editor({ onSignOut, onBack, initialPage }: { onSignOut: () => void; onB
   const [page, setPage] = useState<string>(initialPage);
   const [lang, setLang] = useState<string>("en");
   const [dirty, setDirty] = useState<Record<string, string>>({});
+  // New photos wait here until "Save changes" so nothing goes live by itself.
+  const [pendingImages, setPendingImages] = useState<Record<string, string>>({});
+  const [frameNonce, setFrameNonce] = useState(0);
   const [status, setStatus] = useState<Status>({ tone: "idle", message: "" });
   const [, setImages] = useState<{ slot: string; url: string }[]>([]);
   const fileRef = useRef<HTMLInputElement>(null);
   const pendingSlot = useRef<string | null>(null);
 
-  const dirtyCount = useMemo(() => Object.keys(dirty).length, [dirty]);
+  const dirtyCount = useMemo(
+    () => Object.keys(dirty).length + Object.keys(pendingImages).length,
+    [dirty, pendingImages],
+  );
+
+  useEffect(() => {
+    if (!dirtyCount) return;
+    const warn = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [dirtyCount]);
   const frameSrc = `/${page}.html?edit=1&lang=${lang}`;
 
   const saveImage = useCallback(async (slot: string, file: File) => {
-    setStatus({ tone: "busy", message: "Saving image…" });
     if (file.size > 1_500_000) {
       setStatus({ tone: "error", message: "Image is too large (maximum 1.5 MB)." });
       return;
@@ -183,18 +198,12 @@ function Editor({ onSignOut, onBack, initialPage }: { onSignOut: () => void; onB
       setStatus({ tone: "error", message: "Could not read the image." });
       return;
     }
-    try {
-      const current = readContent();
-      current.images[slot] = dataUrl;
-      if (!(await writeContent(current))) throw new Error("save failed");
-      frameRef.current?.contentWindow?.postMessage(
-        { source: "cms-admin", type: "image-saved", slot, url: dataUrl },
-        "*",
-      );
-      setStatus({ tone: "ok", message: "Image saved on the website." });
-    } catch {
-      setStatus({ tone: "error", message: "Could not save the image. Please try again." });
-    }
+    setPendingImages((prev) => ({ ...prev, [slot]: dataUrl }));
+    frameRef.current?.contentWindow?.postMessage(
+      { source: "cms-admin", type: "image-saved", slot, url: dataUrl },
+      "*",
+    );
+    setStatus({ tone: "idle", message: "Photo changed — press Save changes to publish it." });
   }, []);
 
   useEffect(() => {
@@ -231,21 +240,29 @@ function Editor({ onSignOut, onBack, initialPage }: { onSignOut: () => void; onB
       const forLang = { ...(current.langs[lang] ?? {}) };
       for (const [key, value] of Object.entries(dirty)) forLang[key] = value;
       current.langs[lang] = forLang;
+      current.images = { ...current.images, ...pendingImages };
       if (!(await writeContent(current))) throw new Error("save failed");
       setDirty({});
+      setPendingImages({});
       setStatus({ tone: "ok", message: "Changes saved — live for every visitor." });
     } catch {
       setStatus({ tone: "error", message: "Could not save changes." });
     }
   }
 
-  function handleReset() {
-    if (!window.confirm("Delete all website content changes?")) return;
-    window.localStorage.removeItem(CONTENT_KEY);
-    void pushSharedEdit(CONTENT_KEY, undefined);
+  /** Throws away only the changes made since the last save. */
+  function handleDiscard() {
+    if (!dirtyCount) return;
+    if (!window.confirm("Discard your unsaved changes?")) return;
     setDirty({});
-    setStatus({ tone: "ok", message: "Original content restored." });
-    frameRef.current?.contentWindow?.location.reload();
+    setPendingImages({});
+    setStatus({ tone: "ok", message: "Unsaved changes discarded." });
+    setFrameNonce((n) => n + 1);
+  }
+
+  function leave(go: () => void) {
+    if (dirtyCount && !window.confirm("You have unsaved changes. Leave without saving?")) return;
+    go();
   }
 
   const navigateRef = useRef<(page: string) => void>(() => {});
@@ -254,6 +271,7 @@ function Editor({ onSignOut, onBack, initialPage }: { onSignOut: () => void; onB
   function switchTo(next: { page?: string; lang?: string }) {
     if (dirtyCount && !window.confirm("You have unsaved changes. Continue without saving?")) return;
     setDirty({});
+    setPendingImages({});
     if (next.page) setPage(next.page);
     if (next.lang) setLang(next.lang);
   }
@@ -261,7 +279,7 @@ function Editor({ onSignOut, onBack, initialPage }: { onSignOut: () => void; onB
   return (
     <div lang="en" dir="ltr" className="flex h-dvh min-h-0 flex-col bg-[#0b0a08]">
       <header className="sticky top-0 z-50 flex shrink-0 flex-wrap items-center gap-2.5 bg-[#17140f] px-4 py-3 text-[#f4efe6] shadow-[0_6px_20px_rgba(0,0,0,.25)]">
-        <button type="button" onClick={onBack} className={darkBtn}>
+        <button type="button" onClick={() => leave(onBack)} className={darkBtn}>
           <ArrowLeft className="size-4" aria-hidden="true" /> Dashboard
         </button>
         <div className="mr-auto flex min-w-0 flex-col leading-tight">
@@ -307,7 +325,7 @@ function Editor({ onSignOut, onBack, initialPage }: { onSignOut: () => void; onB
         <a href={`/${page}.html`} target="_blank" rel="noreferrer" className={darkBtn}>
           View live
         </a>
-        <button type="button" onClick={handleReset} className={darkBtn}>
+        <button type="button" onClick={handleDiscard} disabled={!dirtyCount} className={darkBtn + " disabled:opacity-50"}>
           Discard
         </button>
         <button
@@ -318,14 +336,14 @@ function Editor({ onSignOut, onBack, initialPage }: { onSignOut: () => void; onB
         >
           {status.tone === "busy" ? "Saving…" : dirtyCount ? `Save changes •` : "Saved"}
         </button>
-        <button type="button" onClick={onSignOut} className={darkBtn} aria-label="Sign out">
+        <button type="button" onClick={() => leave(onSignOut)} className={darkBtn} aria-label="Sign out">
           <LogOut className="size-4" aria-hidden="true" />
         </button>
       </header>
 
       <iframe
         ref={frameRef}
-        key={frameSrc}
+        key={frameSrc + "#" + frameNonce}
         src={frameSrc}
         title="Dr. Lama Ghassan website preview"
         className="min-h-0 w-full flex-1 border-0 bg-background"

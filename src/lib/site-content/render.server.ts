@@ -1,6 +1,7 @@
 import { getContentSnapshot, isSiteLang, SITE_LANGS, type SiteLang } from "./server";
 import { PAGE_SOURCE } from "./pages.server";
 import { renderPage } from "./transform";
+import { contentEdits, loadSiteEdits } from "../site-edits.server";
 
 /**
  * Builds one public page: every string and image comes from the bundled
@@ -27,11 +28,15 @@ export async function renderSitePage(request: Request, slug: string): Promise<Re
       : "en";
 
   const snapshot = await getContentSnapshot(editMode);
-  const texts = snapshot.langs[lang];
+  // Admin edits are baked into the HTML so visitors never see the old text or photo first.
+  const saved = await loadSiteEdits(editMode);
+  const edits = contentEdits(saved.edits, lang);
+  const texts = { ...snapshot.langs[lang], ...edits.texts };
+  const images = { ...snapshot.images, ...edits.images };
 
   // Fully rendered pages are memoised per slug+language+content version, so a
   // repeat request skips the HTML parse/transform entirely.
-  const cacheKey = `${slug}|${lang}|${snapshot.version}|${url.pathname}`;
+  const cacheKey = `${slug}|${lang}|${snapshot.version}|${saved.hash}|${url.pathname}`;
   if (!editMode) {
     const cached = RENDER_CACHE.get(cacheKey);
     if (cached) return htmlResponse(cached, snapshot.version, false, !isSiteLang(langParam));
@@ -47,7 +52,7 @@ export async function renderSitePage(request: Request, slug: string): Promise<Re
 
   let html = renderPage(source, {
     texts,
-    images: snapshot.images,
+    images,
     editMode,
     lang,
     bodyScripts: bootstrap,
@@ -127,7 +132,7 @@ function htmlResponse(html: string, version: number | string, editMode: boolean,
         ? "no-store"
         : usesCookie
           ? "private, no-cache"
-          : "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
+          : "public, max-age=0, s-maxage=5, stale-while-revalidate=30",
       "Vary": "Cookie",
       "X-Content-Version": String(version),
     },
