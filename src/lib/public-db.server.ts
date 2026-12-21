@@ -15,4 +15,10 @@ const key =
 
 export const publicDb = createClient(url, key, {
   auth: { persistSession: false, autoRefreshToken: false },
+  global: {
+    // A dead/slow database must fail fast with a clear error instead of
+    // leaving the admin login and Save spinning until the host times out.
+    fetch: (input, init) =>
+      fetch(input, { ...init, signal: AbortSignal.timeout(12_000) }),
+  },
 });
