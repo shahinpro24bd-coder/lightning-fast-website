@@ -19,6 +19,8 @@
       placeholder: "Type your question...",
       send: "Send",
       typing: "Typing...",
+      checking:
+        "One moment, I am checking that for you. For an immediate answer, WhatsApp +968 9774 5835.",
       fallback:
         "Sorry, I could not answer that just now. Please WhatsApp +968 9774 5835 and we will help you directly.",
       quick: ["Clinic hours", "Book appointment", "Treatments"],
@@ -41,6 +43,8 @@
       placeholder: "اكتب سؤالك...",
       send: "إرسال",
       typing: "يكتب...",
+      checking:
+        "لحظة واحدة، أتحقق لك من ذلك. للإجابة الفورية راسلنا على واتساب ‎+968 9774 5835‎.",
       fallback:
         "عذراً، لم أستطع الإجابة الآن. يرجى مراسلتنا على واتساب ‎+968 9774 5835‎ وسنساعدك مباشرة.",
       quick: ["ساعات العيادة", "حجز موعد", "العلاجات"],
@@ -113,6 +117,7 @@
   var input = form.querySelector("input");
   var history = [];
   var greeted = false;
+  var warmed = false;
   var booking = null; // {step, name, phone} while the chat books an appointment
 
   function addMsg(text, who) {
@@ -136,40 +141,74 @@
         if (s.indexOf(arguments[i]) > -1) return true;
       return false;
     }
-    if (has("hour", "open", "when", "time", "ساعات", "مواعيد العمل", "متى", "الجمعة", "friday"))
+    if (/^(hi|hello|hey|salam|assalamu alaikum|مرحبا|السلام عليكم)[!. ]*$/.test(s.trim()))
+      return ar
+        ? "مرحباً! كيف يمكنني مساعدتك؟ يمكنك السؤال عن العلاجات أو ساعات العيادة أو حجز موعد."
+        : "Hello! How can I help? You can ask about treatments, clinic hours, or booking an appointment.";
+    if (has("hour", "opening", "opens", "open ", "open?", "closed", "close at", "timing", "friday", "ساعات", "دوام", "تفتح", "تغلق", "متى تفتح", "الجمعة", "مواعيد العمل"))
       return ar
         ? "العيادة مفتوحة من السبت إلى الخميس، 9 صباحاً حتى 9 مساءً، ومغلقة يوم الجمعة. نحن في مركز NHC الطبي، الغبرة الشمالية، مسقط. هل تريد حجز موعد؟"
         : "We are open Saturday to Thursday, 9:00 AM to 9:00 PM, and closed on Friday. You will find us at NHC Medical Center, Al Ghubra North, Muscat. Would you like to book a visit?";
-    if (has("treatment", "service", "veneer", "whitening", "smile", "crown", "علاج", "علاجات", "قشرة", "تبييض", "ابتسامة", "تاج"))
-      return ar
-        ? "علاجاتنا: قشرة البورسلين، ابتسامة هوليوود، تصميم الابتسامة الرقمي، القشرة بدون تحضير (لومينيرز)، الحشوات التجميلية، إغلاق الفراغات، تبييض الأسنان، تيجان الزركونيا والإيماكس، تجميل اللثة، وإعادة تأهيل الفم الكاملة. أي علاج يهمك أكثر؟"
-        : "Our treatments include porcelain veneers, Hollywood smile, digital smile design, no-prep veneers (Lumineers), composite bonding, gap closure, teeth whitening, zirconia and E.max crowns, gum contouring and full-mouth rehabilitation. Which one are you interested in?";
-    if (has("price", "cost", "fee", "how much", "سعر", "تكلفة", "كم"))
-      return ar
-        ? "الأسعار تعتمد على حالتك والفحص، لذلك لا نذكر سعراً ثابتاً هنا. احجز استشارة أو راسلنا على واتساب ‎+968 9774 5835‎ وسنعطيك عرضاً دقيقاً."
-        : "Prices depend on your smile and examination, so we do not quote a fixed price here. Book a consultation or WhatsApp +968 9774 5835 and we will give you an exact quote.";
-    if (has("where", "location", "address", "أين", "عنوان", "موقع"))
+    if (has("where", "location", "address", "directions", "أين", "عنوان", "موقع", "الغبرة"))
       return ar
         ? "نحن في مركز NHC الطبي (د. نائل الحازم)، شارع السلطان قابوس 113، الغبرة الشمالية، مسقط، عُمان."
         : "We are at NHC - Dr. Nael Al Hazeem Medical Center, 113 Sultan Qaboos St, Al Ghubra North, Muscat, Oman.";
-    if (has("phone", "whatsapp", "contact", "call", "هاتف", "واتساب", "اتصال"))
+    if (has("phone", "whatsapp", "contact", "call", "number", "هاتف", "واتساب", "اتصال", "رقم", "تواصل"))
       return ar
         ? "واتساب: ‎+968 9774 5835‎، هاتف العيادة: ‎+968 7992 2259‎."
         : "WhatsApp: +968 9774 5835, clinic phone: +968 7992 2259.";
-    if (has("doctor", "lama", "qualification", "experience", "دكتورة", "لما", "خبرة"))
+    if (has("who is", "about dr", "about doctor", "qualification", "experience", "من هي", "خبرة", "مؤهلات", "سنوات"))
       return ar
         ? "د. لما غسان طبيبة أسنان تجميلية، بكالوريوس طب الأسنان وخبرة أكثر من 10 سنوات، وعضو الجمعية الأوروبية لطب الأسنان التجميلي، متخصصة في تصميم الابتسامة الطبيعية."
         : "Dr. Lama Ghassan is a cosmetic dentist with a BDS and 10+ years of experience, a member of the European Society of Cosmetic Dentistry, focused on natural smile design.";
+    if (has("price", "cost", "fee", "charge", "quote", "how much", "سعر", "تكلفة", "بكم", "كم سعر", "كم تكلفة"))
+      return ar
+        ? "الأسعار تعتمد على حالتك والفحص، لذلك لا نذكر سعراً ثابتاً هنا. احجز استشارة أو راسلنا على واتساب ‎+968 9774 5835‎ وسنعطيك عرضاً دقيقاً."
+        : "Prices depend on your smile and examination, so we do not quote a fixed price here. Book a consultation or WhatsApp +968 9774 5835 and we will give you an exact quote.";
+    if (has("treatment", "service", "veneer", "lumineer", "bonding", "whitening", "smile", "crown", "gap", "cleaning", "check-up", "checkup", "filling", "gum", "علاج", "علاجات", "قشرة", "لومينيرز", "تبييض", "ابتسامة", "تاج", "فراغ", "تنظيف", "حشو", "لثة"))
+      return ar
+        ? "علاجاتنا: قشرة البورسلين، ابتسامة هوليوود، تصميم الابتسامة الرقمي، القشرة بدون تحضير (لومينيرز)، الحشوات التجميلية، إغلاق الفراغات، تبييض الأسنان، تيجان الزركونيا والإيماكس، تجميل اللثة، وإعادة تأهيل الفم الكاملة. أي علاج يهمك أكثر؟"
+        : "Our treatments include porcelain veneers, Hollywood smile, digital smile design, no-prep veneers (Lumineers), composite bonding, gap closure, teeth whitening, zirconia and E.max crowns, gum contouring and full-mouth rehabilitation. Which one are you interested in?";
     return null;
   }
 
-  function wantsBooking(q) {
+  // Common, simple questions answer instantly on the device. Nuanced
+  // questions still go to the AI, with the local answer only as a
+  // fast fallback if the AI is slow.
+  function isSimpleQuestion(q) {
+    if (q.length > 110) return false;
     var s = q.toLowerCase();
+    var nuanced = [
+      "pain", "hurt", "last", "duration", "how long", "difference", " vs ",
+      "versus", "suitable", "safe", "risk", "recovery", "pregnant",
+      "diabetes", "allergy", "why", "can i", "should i", "better",
+      "compare", "sessions", "visits", "permanent", "guarantee",
+      "ألم", "يؤلم", "يدوم", "مدة", "الفرق", "مناسب", "آمن", "خطر",
+      "تعافي", "حامل", "سكري", "لماذا", "هل يمكن", "أفضل", "جلسات",
+      "زيارات", "دائم", "ضمان",
+    ];
+    for (var i = 0; i < nuanced.length; i++)
+      if (s.indexOf(nuanced[i]) > -1) return false;
+    return true;
+  }
+
+  function wantsBooking(q) {
+    var s = q.toLowerCase().trim();
+    if (s === "book appointment" || s === "حجز موعد") return true;
+    if (/(^|\b)(book|booking|reserve|reservation)(\b|$)/.test(s)) return true;
+    if (s.indexOf("make an appointment") > -1) return true;
+    if (s.indexOf("schedule an appointment") > -1) return true;
+    if (hasBookingArabic(s)) return true;
+    // A bare short mention of an appointment is a booking request; a
+    // longer question about appointments goes to the answer flow.
+    return s.length <= 30 && s.indexOf("appointment") > -1;
+  }
+  function hasBookingArabic(s) {
     return (
-      s.indexOf("book") > -1 ||
-      s.indexOf("appointment") > -1 ||
-      s.indexOf("حجز") > -1 ||
-      s.indexOf("موعد") > -1
+      s.indexOf("احجز") > -1 ||
+      s.indexOf("حجز موعد") > -1 ||
+      s.indexOf("أريد موعد") > -1 ||
+      s.indexOf("اريد موعد") > -1
     );
   }
 
@@ -240,23 +279,24 @@
       return;
     }
     var local = localAnswer(q);
-    if (local && t.quick.indexOf(q) > -1) {
+    if (local && (t.quick.indexOf(q) > -1 || isSimpleQuestion(q))) {
       botSay(local);
       return;
     }
     var typing = addMsg(t.typing, "bot");
     var done = false;
     var slowTimer = setTimeout(function () {
-      if (!done && local) {
-        typing.textContent = local;
+      if (!done) {
+        typing.textContent = local || t.checking;
         msgs.scrollTop = msgs.scrollHeight;
       }
-    }, 4000);
+    }, 2500);
     var ctrl = window.AbortController ? new AbortController() : null;
     var hardTimer = setTimeout(function () {
       if (ctrl) ctrl.abort();
-    }, 15000);
+    }, 7000);
     function finish(a) {
+      if (done) return;
       done = true;
       clearTimeout(slowTimer);
       clearTimeout(hardTimer);
@@ -267,7 +307,7 @@
     fetch("/api/public/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ q: q, history: history.slice(0, -1) }),
+      body: JSON.stringify({ q: q, history: history.slice(-5, -1) }),
       signal: ctrl ? ctrl.signal : undefined,
     })
       .then(function (r) {
@@ -292,6 +332,12 @@
   });
 
   function openChat() {
+    if (!warmed) {
+      warmed = true;
+      try {
+        fetch("/api/public/chat", { method: "GET" }).catch(function () {});
+      } catch (err) {}
+    }
     greet.classList.remove("show");
     box.classList.add("open");
     if (!greeted) {
