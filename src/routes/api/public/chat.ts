@@ -63,7 +63,7 @@ export const Route = createFileRoute("/api/public/chat")({
               body: JSON.stringify({
                 systemInstruction: { parts: [{ text: KNOWLEDGE + RULES }] },
                 contents,
-                generationConfig: { maxOutputTokens: 180, temperature: 0.45 },
+                generationConfig: { maxOutputTokens: 320, temperature: 0.45 },
               }),
             },
           );
