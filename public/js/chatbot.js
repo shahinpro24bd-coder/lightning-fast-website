@@ -285,10 +285,10 @@
     return false;
   }
   function isYes(q) {
-    return /^(yes|yeah|yep|ok|okay|sure|please|ha|hya|ji|thik ache|diye din|diye dao|din|dao|হ্যাঁ|জি|ঠিক আছে|দিয়ে দিন)[.! ]*$/i.test(q.trim()) || /^(نعم|تمام|حسنا|حسناً)[.! ]*$/.test(q.trim());
+    return /^(yes|yeah|yep|ok|okay|sure|please|ha|hya|ji|thik ache|diye din|diye dao|din|dao)[.! ]*$/i.test(q.trim()) || /^(نعم|تمام|حسنا|حسناً)[.! ]*$/.test(q.trim());
   }
   function isAmbiguous(q) {
-    return /^(hmm+|accha|acha|bujhlam|oh|ah|আচ্ছা|হুম+)[.! ]*$/i.test(q.trim());
+    return /^(hmm+|accha|acha|bujhlam|oh|ah)[.! ]*$/i.test(q.trim());
   }
 
   function ask(q) {
