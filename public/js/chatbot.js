@@ -63,7 +63,7 @@
   var rtl = lang === "ar";
 
   var css =
-    ".lg-chat-wrap{position:fixed;right:20px;bottom:86px;z-index:99990;display:flex;flex-direction:column;align-items:flex-end;gap:12px;font-family:inherit}" +
+    ".lg-chat-wrap{position:fixed;right:20px;bottom:20px;z-index:99990;display:flex;flex-direction:column;align-items:flex-end;gap:12px;font-family:inherit}" +
     ".lg-chat-btn{width:60px;height:60px;border-radius:50%;border:2px solid #b8955e;background:linear-gradient(145deg,#1a1a17,#0b0b0a);color:#d9bc85;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 12px 32px rgba(11,11,10,.45)}" +
     ".lg-chat-btn:hover{transform:translateY(-2px)}" +
     ".lg-greet{display:none;max-width:270px;background:#fffdf7;border:1px solid #e3d3ae;border-radius:18px 18px 4px 18px;box-shadow:0 18px 44px rgba(11,11,10,.3);padding:14px 16px 12px;cursor:pointer;animation:lgGreetIn .45s cubic-bezier(.2,.8,.2,1) both}" +
@@ -88,7 +88,7 @@
     ".lg-chat-form input{flex:1;border:1px solid #e0d2a4;border-radius:999px;padding:11px 16px;font-size:14.5px;outline:none;font-family:inherit;min-width:0}" +
     ".lg-chat-form input:focus{border-color:#b8955e}" +
     ".lg-chat-form button{background:linear-gradient(145deg,#b8955e,#7e6034);color:#fff;border:none;border-radius:999px;padding:11px 18px;font-size:14.5px;cursor:pointer;font-family:inherit;font-weight:600}" +
-    "@media(max-width:576px){.lg-chat-wrap{right:14px;bottom:80px}.lg-chat-btn{width:56px;height:56px}}";
+    ".lm-top{bottom:92px!important}.lg-chat-btn svg{width:28px;height:28px}.lg-chat-btn{position:relative}.lg-dot{position:absolute;top:2px;right:2px;width:13px;height:13px;border-radius:50%;background:#25d366;border:2px solid #fff}@media(max-width:576px){.lg-chat-wrap{right:14px;bottom:14px}.lg-chat-btn{width:56px;height:56px}}";
 
   var style = document.createElement("style");
   style.textContent = css;
@@ -107,8 +107,10 @@
     '<form class="lg-chat-form"><input type="text" autocomplete="off" placeholder="' +
     t.placeholder +
     '"><button type="submit">' + t.send + "</button></form></div>" +
-    '<button type="button" class="lg-chat-btn" aria-label="' + t.title + '"><i class="fas fa-comments"></i></button>';
+    '<button type="button" class="lg-chat-btn" aria-label="' + t.title + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><circle cx="8" cy="10" r="1.4" fill="#0b0b0a"/><circle cx="12" cy="10" r="1.4" fill="#0b0b0a"/><circle cx="16" cy="10" r="1.4" fill="#0b0b0a"/></svg><span class="lg-dot"></span></button>';
   document.body.appendChild(wrap);
+  var early = document.getElementById("lg-chat-early");
+  if (early) early.remove();
 
   var box = wrap.querySelector(".lg-chat-box");
   var msgs = wrap.querySelector(".lg-chat-msgs");
@@ -133,6 +135,11 @@
     history.push({ r: "bot", t: text });
   }
 
+  var OFFER = {
+    en: "\n\nWould you like me to book your appointment for you?",
+    ar: "\n\nهل تريد أن أحجز لك موعدك؟",
+    bn: "\n\nApni chaile ami ki apnar jonno appointment-ti diye dibo?",
+  };
   function localAnswer(q) {
     var s = q.toLowerCase();
     var ar = /[؀-ۿ]/.test(q) || lang === "ar";
@@ -237,12 +244,18 @@
       return;
     }
     if (booking.step === "date") {
-      var date = /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : "";
+      booking.date = /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : "";
+      booking.dateText = booking.date ? "" : s.slice(0, 60);
+      booking.step = "problem";
+      botSay(lang === "ar" ? "وما المشكلة أو العلاج الذي تحتاجه؟" : "And what problem or treatment do you need help with?");
+      return;
+    }
+    if (booking.step === "problem") {
       var payload = {
         name: booking.name,
         phone: booking.phone,
-        date: date,
-        message: "Booked via AI chatbot" + (date ? "" : " (preferred date: " + s.slice(0, 60) + ")"),
+        date: booking.date || "",
+        message: "Booked via AI chatbot. Problem/treatment: " + s.slice(0, 200) + (booking.dateText ? " (preferred date: " + booking.dateText + ")" : ""),
         page: "chatbot",
       };
       booking = null;
@@ -273,7 +286,11 @@
       bookingStep(q);
       return;
     }
-    if (wantsBooking(q)) {
+    if (lastBotOffered() && isAmbiguous(q)) {
+      botSay(lang === "ar" ? "خذ وقتك. هل تريد أن أحجز لك موعدك؟" : "Take your time. Would you like me to book your appointment for you?");
+      return;
+    }
+    if (wantsBooking(q) || (lastBotOffered() && isYes(q))) {
       booking = { step: "name" };
       botSay(t.askName);
       return;
@@ -370,7 +387,8 @@
       closed = sessionStorage.getItem("lg-greet-closed") === "1";
     } catch (err) {}
     if (!closed && !box.classList.contains("open")) greet.classList.add("show");
-  }, 1400);
+  }, 900);
+  if (window.__lgChatOpen) openChat();
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var q = input.value;

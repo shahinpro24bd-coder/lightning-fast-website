@@ -14,6 +14,7 @@ import { Route as PageRouteImport } from './routes/$page'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as SitePageRouteImport } from './routes/site.$page'
 import { Route as ApiPublicAppointmentsRouteImport } from './routes/api/public/appointments'
+import { Route as ApiPublicChatRouteImport } from './routes/api/public/chat'
 import { Route as ApiPublicSiteEditsRouteImport } from './routes/api/public/site-edits'
 import { Route as ApiPublicAdminAccountRouteImport } from './routes/api/public/admin/account'
 import { Route as ApiPublicAdminRequestsRouteImport } from './routes/api/public/admin/requests'
@@ -44,6 +45,11 @@ const ApiPublicAppointmentsRoute = ApiPublicAppointmentsRouteImport.update({
   path: '/api/public/appointments',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicChatRoute = ApiPublicChatRouteImport.update({
+  id: '/api/public/chat',
+  path: '/api/public/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicSiteEditsRoute = ApiPublicSiteEditsRouteImport.update({
   id: '/api/public/site-edits',
   path: '/api/public/site-edits',
@@ -71,6 +77,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/site/$page': typeof SitePageRoute
   '/api/public/appointments': typeof ApiPublicAppointmentsRoute
+  '/api/public/chat': typeof ApiPublicChatRoute
   '/api/public/site-edits': typeof ApiPublicSiteEditsRoute
   '/api/public/admin/account': typeof ApiPublicAdminAccountRoute
   '/api/public/admin/requests': typeof ApiPublicAdminRequestsRoute
@@ -82,6 +89,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/site/$page': typeof SitePageRoute
   '/api/public/appointments': typeof ApiPublicAppointmentsRoute
+  '/api/public/chat': typeof ApiPublicChatRoute
   '/api/public/site-edits': typeof ApiPublicSiteEditsRoute
   '/api/public/admin/account': typeof ApiPublicAdminAccountRoute
   '/api/public/admin/requests': typeof ApiPublicAdminRequestsRoute
@@ -94,6 +102,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/site/$page': typeof SitePageRoute
   '/api/public/appointments': typeof ApiPublicAppointmentsRoute
+  '/api/public/chat': typeof ApiPublicChatRoute
   '/api/public/site-edits': typeof ApiPublicSiteEditsRoute
   '/api/public/admin/account': typeof ApiPublicAdminAccountRoute
   '/api/public/admin/requests': typeof ApiPublicAdminRequestsRoute
@@ -107,6 +116,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/site/$page'
     | '/api/public/appointments'
+    | '/api/public/chat'
     | '/api/public/site-edits'
     | '/api/public/admin/account'
     | '/api/public/admin/requests'
@@ -118,6 +128,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/site/$page'
     | '/api/public/appointments'
+    | '/api/public/chat'
     | '/api/public/site-edits'
     | '/api/public/admin/account'
     | '/api/public/admin/requests'
@@ -129,6 +140,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/site/$page'
     | '/api/public/appointments'
+    | '/api/public/chat'
     | '/api/public/site-edits'
     | '/api/public/admin/account'
     | '/api/public/admin/requests'
@@ -141,6 +153,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   SitePageRoute: typeof SitePageRoute
   ApiPublicAppointmentsRoute: typeof ApiPublicAppointmentsRoute
+  ApiPublicChatRoute: typeof ApiPublicChatRoute
   ApiPublicSiteEditsRoute: typeof ApiPublicSiteEditsRoute
   ApiPublicAdminAccountRoute: typeof ApiPublicAdminAccountRoute
   ApiPublicAdminRequestsRoute: typeof ApiPublicAdminRequestsRoute
@@ -184,6 +197,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAppointmentsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/chat': {
+      id: '/api/public/chat'
+      path: '/api/public/chat'
+      fullPath: '/api/public/chat'
+      preLoaderRoute: typeof ApiPublicChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/site-edits': {
       id: '/api/public/site-edits'
       path: '/api/public/site-edits'
@@ -221,6 +241,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   SitePageRoute: SitePageRoute,
   ApiPublicAppointmentsRoute: ApiPublicAppointmentsRoute,
+  ApiPublicChatRoute: ApiPublicChatRoute,
   ApiPublicSiteEditsRoute: ApiPublicSiteEditsRoute,
   ApiPublicAdminAccountRoute: ApiPublicAdminAccountRoute,
   ApiPublicAdminRequestsRoute: ApiPublicAdminRequestsRoute,

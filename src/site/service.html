@@ -16,9 +16,11 @@
     <link href="/icons.css" rel="stylesheet">
     <link href="/lama.css" rel="stylesheet">
     <style>@view-transition{navigation:auto}</style>
+<style id="lg-chat-early-css">#lg-chat-early{position:fixed;right:20px;bottom:20px;z-index:99991;width:60px;height:60px;border-radius:50%;border:2px solid #b8955e;background:linear-gradient(145deg,#1a1a17,#0b0b0a);color:#d9bc85;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 32px rgba(11,11,10,.45);padding:0}#lg-chat-early svg{width:28px;height:28px}#lg-chat-early .lg-dot{position:absolute;top:2px;right:2px;width:13px;height:13px;border-radius:50%;background:#25d366;border:2px solid #fff}.lm-top{bottom:92px!important}@media(max-width:576px){#lg-chat-early{right:14px;bottom:14px;width:56px;height:56px}}</style>
 </head>
 
 <body class="page-service">
+    <button type="button" id="lg-chat-early" data-no-edit onclick="window.__lgChatOpen=true;this.style.opacity=.75"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" opacity=".95"/><circle cx="8" cy="10" r="1.4" fill="#0b0b0a"/><circle cx="12" cy="10" r="1.4" fill="#0b0b0a"/><circle cx="16" cy="10" r="1.4" fill="#0b0b0a"/></svg><span class="lg-dot"></span></button>
 
     <header class="lm-header" data-header>
         <div class="lm-header__bar">
@@ -323,7 +325,7 @@
     <script src="js/site.js" defer></script>
     <script src="js/i18n.js" defer></script>
     <script src="js/speed.js" defer></script>
-    <script src="js/chatbot.js" defer></script>
+    <script src="js/chatbot.js?v=2" defer></script>
 </body>
 
 </html>
