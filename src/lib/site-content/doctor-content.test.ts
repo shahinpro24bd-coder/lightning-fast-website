@@ -24,10 +24,10 @@ describe("site belongs to Dr. Lama Ghassan", () => {
     for (const file of sources) expect(readFileSync(file, "utf8"), file).not.toMatch(OLD_DOCTOR);
   });
 
-  it("books through Dr. Lama's WhatsApp and the NHC clinic phone", () => {
+  it("books through Dr. Lama WhatsApp and the call number", () => {
     const home = readFileSync(resolve("src/site/index.html"), "utf8");
     expect(home).toContain("https://wa.me/96897745835");
-    expect(home).toContain("tel:+96879922259");
+    expect(home).toContain("tel:+96897745838");
     expect(home).toContain("https://www.instagram.com/dr.lama_gassan/");
   });
 });
