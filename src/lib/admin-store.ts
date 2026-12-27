@@ -40,7 +40,7 @@ export const DEFAULT_CONTACT: ContactInfo = {
   whatsapp: "+968 9774 5835",
   email: "info@naelalhazeem.com",
   address: "NHC — Dr. Nael Al Hazeem Medical Center, 113 Sultan Qaboos St, Al Ghubra North, Muscat, Oman",
-  hours: "Saturday – Thursday, 9:00 AM – 9:00 PM · Friday closed",
+  hours: "Saturday – Thursday, 11:00 AM – 8:00 PM · Friday closed",
   instagram: "https://www.instagram.com/dr.lama_gassan/",
   facebook: "",
 };

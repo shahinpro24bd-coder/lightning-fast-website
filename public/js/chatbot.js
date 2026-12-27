@@ -154,8 +154,8 @@
         : "Hello! How can I help? You can ask about treatments, clinic hours, or booking an appointment.";
     if (has("hour", "opening", "opens", "open ", "open?", "closed", "close at", "timing", "friday", "ساعات", "دوام", "تفتح", "تغلق", "متى تفتح", "الجمعة", "مواعيد العمل"))
       return ar
-        ? "العيادة مفتوحة من السبت إلى الخميس، 9 صباحاً حتى 9 مساءً، ومغلقة يوم الجمعة. نحن في مركز NHC الطبي، الغبرة الشمالية، مسقط. هل تريد حجز موعد؟"
-        : "We are open Saturday to Thursday, 9:00 AM to 9:00 PM, and closed on Friday. You will find us at NHC Medical Center, Al Ghubra North, Muscat. Would you like to book a visit?";
+        ? "العيادة مفتوحة من السبت إلى الخميس، 11 صباحاً حتى 8 مساءً، ومغلقة يوم الجمعة. نحن في مركز NHC الطبي، الغبرة الشمالية، مسقط. هل تريد حجز موعد؟"
+        : "We are open Saturday to Thursday, 11:00 AM to 8:00 PM, and closed on Friday. You will find us at NHC Medical Center, Al Ghubra North, Muscat. Would you like to book a visit?";
     if (has("where", "location", "address", "directions", "أين", "عنوان", "موقع", "الغبرة"))
       return ar
         ? "نحن في مركز NHC الطبي (د. نائل الحازم)، شارع السلطان قابوس 113، الغبرة الشمالية، مسقط، عُمان."

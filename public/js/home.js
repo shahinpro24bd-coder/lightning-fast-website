@@ -339,7 +339,7 @@
     show(0);
   }
 
-  /* ---------- Live clinic clock (Muscat time, Sat–Thu 9:00–21:00) ---------- */
+  /* ---------- Live clinic clock (Muscat time, Sat–Thu 11:00–20:00) ---------- */
   function initClock() {
     var root = document.querySelector("[data-clock]");
     if (!root) return;
@@ -359,7 +359,7 @@
       parts.formatToParts(now).forEach(function (x) { p[x.type] = x.value; });
       var day = DAYS[p.weekday];
       var hour = parseInt(p.hour, 10) % 24;
-      var open = day !== 5 && hour >= 9 && hour < 21;
+      var open = day !== 5 && hour >= 11 && hour < 20;
       if (timeEl) timeEl.textContent = fmt.format(now);
       if (openEl) openEl.hidden = !open;
       if (closedEl) closedEl.hidden = open;
