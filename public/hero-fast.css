@@ -29,12 +29,19 @@ html.js .x-why__visual[data-reveal].is-in .x-why__call {
    stage bottom and fades into the hero background, no floating cut. */
 .page-index .x-stage__photo { overflow: visible; }
 .page-index .x-hero__doctor {
-  width: 96% !important; height: 100% !important; margin-inline: auto;
-  max-width: 100% !important; max-height: 100% !important;
+  /* Big and premium: wider than its column (transparent margins absorb the
+     overflow), so the figure fills the stage while hand + ponytail stay
+     fully inside the screen on both sides. */
+  flex: 0 0 auto;
+  width: min(124%, 600px) !important; height: auto !important; margin-inline: auto;
+  max-width: none !important; max-height: none !important;
   object-fit: contain !important; object-position: center bottom !important;
   margin-bottom: 0; transform: none !important;
   -webkit-mask-image: none !important;
   mask-image: none !important;
+  padding-inline: 4px; box-sizing: border-box;
 }
-/* Both sides visible: full hand left, ponytail/shoulder right, inset from stage edges. */
-.page-index .x-hero__doctor { padding-inline: 16px; box-sizing: border-box; }
+@media (max-width: 900px) {
+  .page-index .x-stage__photo { height: clamp(340px, 94vw, 440px); }
+  .page-index .x-hero__doctor { width: min(116%, 450px) !important; }
+}
