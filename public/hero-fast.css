@@ -24,3 +24,14 @@ html.js .x-visit__media[data-reveal].is-in .x-visit__map {
 html.js .x-why__visual[data-reveal].is-in .x-why__inset,
 html.js .x-why__visual[data-reveal].is-in .x-why__call {
   animation-duration: .4s, 6s !important; animation-delay: 0s, .4s !important; }
+
+/* Full hero figure, never side-cropped: contain inside the stage, clear of the id card. */
+.page-index .x-stage__photo { overflow: visible; }
+.page-index .x-hero__doctor {
+  width: 100% !important; height: calc(100% - 72px) !important;
+  max-width: 100% !important; max-height: calc(100% - 72px) !important;
+  object-fit: contain !important; object-position: center bottom !important;
+  margin-bottom: 72px; transform: none !important;
+  -webkit-mask-image: linear-gradient(180deg, #000 92%, transparent 100%) !important;
+  mask-image: linear-gradient(180deg, #000 92%, transparent 100%) !important;
+}
