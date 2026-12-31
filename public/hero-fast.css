@@ -29,12 +29,12 @@ html.js .x-why__visual[data-reveal].is-in .x-why__call {
    stage bottom and fades into the hero background, no floating cut. */
 .page-index .x-stage__photo { overflow: visible; }
 .page-index .x-hero__doctor {
-  width: 100% !important; height: 100% !important;
+  width: 96% !important; height: 100% !important; margin-inline: auto;
   max-width: 100% !important; max-height: 100% !important;
   object-fit: contain !important; object-position: center bottom !important;
   margin-bottom: 0; transform: none !important;
   -webkit-mask-image: none !important;
   mask-image: none !important;
 }
-/* Full hand visible: inset from stage edges on every phone width. */
-.page-index .x-hero__doctor { padding-inline: 12px; box-sizing: border-box; }
+/* Both sides visible: full hand left, ponytail/shoulder right, inset from stage edges. */
+.page-index .x-hero__doctor { padding-inline: 16px; box-sizing: border-box; }
