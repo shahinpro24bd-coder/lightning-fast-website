@@ -25,14 +25,14 @@ html.js .x-why__visual[data-reveal].is-in .x-why__inset,
 html.js .x-why__visual[data-reveal].is-in .x-why__call {
   animation-duration: .4s, 6s !important; animation-delay: 0s, .4s !important; }
 
-/* Full hero figure, never cropped: contain inside the stage, whole bottom
-   visible above the id card, no bottom fade mask eating the figure. */
+/* Full hero figure, never cropped: contain inside the stage, torso extends to the
+   stage bottom and fades into the hero background, no floating cut. */
 .page-index .x-stage__photo { overflow: visible; }
 .page-index .x-hero__doctor {
-  width: 100% !important; height: calc(100% - 28px) !important;
-  max-width: 100% !important; max-height: calc(100% - 28px) !important;
+  width: 100% !important; height: 100% !important;
+  max-width: 100% !important; max-height: 100% !important;
   object-fit: contain !important; object-position: center bottom !important;
-  margin-bottom: 28px; transform: none !important;
+  margin-bottom: 0; transform: none !important;
   -webkit-mask-image: none !important;
   mask-image: none !important;
 }
