@@ -28,6 +28,10 @@ html.js .x-why__visual[data-reveal].is-in .x-why__call {
 /* Full hero figure, never cropped: contain inside the stage, torso extends to the
    stage bottom and fades into the hero background, no floating cut. */
 .page-index .x-stage__photo { overflow: visible; }
+/* Breakout: figure sits above the tooth outline and her head crosses its top
+   edge — outline dropped slightly, figure lifted, figure layer on top. */
+.page-index .x-hero .x-dent { z-index: 0; }
+.page-index .x-hero .x-dent__tooth { top: 9%; }
 .page-index .x-hero__doctor {
   /* Big and premium: wider than its column (transparent margins absorb the
      overflow), so the figure fills the stage while hand + ponytail stay
@@ -36,10 +40,14 @@ html.js .x-why__visual[data-reveal].is-in .x-why__call {
   width: min(124%, 600px) !important; height: auto !important; margin-inline: auto;
   max-width: none !important; max-height: none !important;
   object-fit: contain !important; object-position: center bottom !important;
-  margin-bottom: 0; transform: none !important;
+  position: relative; z-index: 3;
+  margin-bottom: 0; transform: translateY(-34px) !important;
   -webkit-mask-image: none !important;
   mask-image: none !important;
   padding-inline: 4px; box-sizing: border-box;
+}
+@media (min-width: 901px) {
+  .page-index .x-hero .x-dent__tooth { top: 13%; }
 }
 @media (max-width: 900px) {
   .page-index .x-stage__photo { height: clamp(340px, 94vw, 440px); }
