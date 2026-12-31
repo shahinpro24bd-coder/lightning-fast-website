@@ -36,3 +36,5 @@ html.js .x-why__visual[data-reveal].is-in .x-why__call {
   -webkit-mask-image: none !important;
   mask-image: none !important;
 }
+/* Full hand visible: inset from stage edges on every phone width. */
+.page-index .x-hero__doctor { padding-inline: 12px; box-sizing: border-box; }

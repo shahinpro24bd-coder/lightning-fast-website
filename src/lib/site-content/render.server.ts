@@ -61,7 +61,7 @@ export async function renderSitePage(request: Request, slug: string): Promise<Re
   const links: string[] = [
     // The hero doctor photo is the first thing seen on every page: fetch it first.
     slug === "index"
-      ? '<link rel="preload" as="image" href="/img/hero-dr-lama-loupes.svg?v=3" fetchpriority="high" />'
+      ? '<link rel="preload" as="image" href="/img/hero-dr-lama-fullhand-v7.svg" fetchpriority="high" />'
       : '<link rel="preload" as="image" href="/img/hero-dr-lama-cutout.webp" fetchpriority="high" />',
     // One font stylesheet for every page and language (same URL, so in-place
     // page swaps reuse it). It loads without blocking the first paint; font
