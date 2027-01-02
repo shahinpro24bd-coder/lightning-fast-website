@@ -52,12 +52,49 @@ html.js .x-why__visual[data-reveal].is-in .x-why__call {
   padding-inline: 4px; box-sizing: border-box;
 }
 @media (min-width: 901px) {
-  /* Desktop level match: outline shorter and lower so its roots end level
-     with the figure bottom instead of hanging below it, head breaks out
-     of the outline top, stats column centred on the visual. */
   .page-index .x-hero .x-dent__tooth { top: 17%; width: min(107%, 480px); }
   .page-index .x-hero__doctor { width: min(132%, 600px) !important; transform: translateY(-10px) !important; }
   .page-index .x-stage__stats { padding-bottom: 0; transform: translateY(28px); }
+}
+@media (min-width: 1101px) {
+  /* Desktop level organisation: one shared grid frame for every column.
+     Eyebrow top = stats top line; CTA bottom = stats bottom line =
+     figure bottom = outline roots. No floating column, no dead gap
+     under the copy, figure centred on the outline with her head
+     breaking out of its top by a small, even amount. */
+  .page-index .x-stage__grid {
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.95fr) minmax(0, 0.38fr) !important;
+    gap: clamp(36px, 3vw, 52px);
+    align-items: stretch;
+    min-height: clamp(560px, calc(100vh - 210px), 640px) !important;
+    padding: 44px clamp(48px, 4.4vw, 72px);
+  }
+  .page-index .x-stage__copy {
+    display: flex; flex-direction: column; height: 100%;
+    padding-block: 0;
+  }
+  .page-index .x-stage__eyebrow { align-self: flex-start; }
+  .page-index .x-hero__title { margin-top: clamp(28px, 2.6vw, 40px); font-size: clamp(3rem, 4.1vw, 4.3rem); }
+  .page-index .x-hero__cta { margin-top: auto; padding-top: 36px; }
+  .page-index .x-stage__photo { height: auto; align-self: stretch; }
+  .page-index .x-hero__doctor {
+    width: clamp(600px, 44vw, 680px) !important;
+    transform: none !important;
+    align-self: flex-end;
+  }
+  .page-index .x-hero .x-dent__tooth {
+    top: auto; bottom: 0;
+    width: clamp(460px, 34vw, 520px);
+  }
+  .page-index .x-stage__stats {
+    align-self: stretch; height: 100%;
+    grid-template-rows: repeat(3, 1fr);
+    padding-bottom: 0; transform: none;
+  }
+  .page-index .x-stage__stats > div {
+    display: flex; flex-direction: column; justify-content: center;
+    padding-block: 18px !important;
+  }
 }
 @media (max-width: 900px) {
   .page-index .x-stage__photo { height: clamp(340px, 94vw, 440px); }
