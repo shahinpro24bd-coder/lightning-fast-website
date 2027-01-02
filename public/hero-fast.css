@@ -52,8 +52,12 @@ html.js .x-why__visual[data-reveal].is-in .x-why__call {
   padding-inline: 4px; box-sizing: border-box;
 }
 @media (min-width: 901px) {
-  .page-index .x-hero .x-dent__tooth { top: 13%; }
-  .page-index .x-hero__doctor { transform: translateY(-24px) !important; }
+  /* Desktop level match: outline shorter and lower so its roots end level
+     with the figure bottom instead of hanging below it, head breaks out
+     of the outline top, stats column centred on the visual. */
+  .page-index .x-hero .x-dent__tooth { top: 17%; width: min(107%, 480px); }
+  .page-index .x-hero__doctor { width: min(132%, 600px) !important; transform: translateY(-10px) !important; }
+  .page-index .x-stage__stats { padding-bottom: 0; transform: translateY(28px); }
 }
 @media (max-width: 900px) {
   .page-index .x-stage__photo { height: clamp(340px, 94vw, 440px); }
